@@ -1,285 +1,436 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-br" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Perfil da Empresa - Eco Tech Hub</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Perfil - Eco Tech Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            darkbg: "#18181b",
-            grayx: {
-              50: "#f3f4f6",
-              100: "#e5e7eb",
-              200: "#d1d5db",
-              300: "#9ca3af",
-              400: "#6b7280",
-              500: "#4b5563",
-              600: "#374151",
-              700: "#23272F",
-              800: "#18181b",
-              900: "#111112"
-            },
-            accent: "#38bdf8"
-          },
-          boxShadow: {
-            soft: '0 10px 40px -10px rgba(0,0,0,0.23)'
-          }
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+          colors: { 'dark-bg': '#0D1117', 'cyan-glow': '#00E5FF', 'purple-glow': '#FF00FF', 'card-bg': 'rgba(24, 32, 47, 0.5)' },
         }
       }
     }
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #23272f; }
-    ::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 10px; }
-    .line-clamp-2 {
-      overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    body::before {
+      content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px; z-index: -10; opacity: 0.5;
     }
-    #header-avatar { object-fit: cover; }
-    @media (max-width: 767px) {
-      #mobile-navbar.visible { display: flex !important; }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 1s ease-out forwards; }
+    .modal.show { display: flex; }
+    .toast { position:fixed; top:16px; left:50%; transform:translateX(-50%); background:rgba(17,24,39,.95); color:#fff; border:1px solid #374151; padding:12px 16px; border-radius:10px; z-index:9999; box-shadow:0 10px 25px rgba(0,0,0,.3); }
+    .help { font-size: 11px; color: #94a3b8; }
   </style>
 </head>
-<body class="bg-white dark:bg-darkbg text-grayx-900 dark:text-grayx-50 min-h-screen flex flex-col">
-
-  <!-- HEADER -->
-  <header class="w-full fixed top-0 left-0 z-50 bg-white/90 dark:bg-grayx-900/95 shadow-sm border-b border-grayx-200 dark:border-grayx-700 backdrop-blur-xl">
-    <nav class="container mx-auto max-w-7xl px-4 flex items-center justify-between h-16">
-      <div class="flex items-center gap-3">
-        <span class="text-xl">🌐</span>
-        <span class="text-xl font-bold tracking-wider text-grayx-900 dark:text-grayx-50 ml-2">Eco Tech Hub</span>
-      </div>
-      <div class="hidden md:flex gap-2 flex-wrap items-center">
-        <a href="index.html" class="px-4 py-2 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition font-semibold">Home</a>
-        <a href="dashboard.html" class="px-4 py-2 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition">Dashboard</a>
-        <a href="register.html" class="px-4 py-2 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition">Cadastrar Recurso</a>
-        <a href="profile.html" class="px-4 py-2 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition">Perfil</a>
-        <a href="conversas.html" class="px-4 py-2 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition">Minhas Conversas</a>
-      </div>
-      <div class="flex items-center ml-auto md:ml-0 gap-2">
-        <a href="profile.html" class="flex-shrink-0" title="Perfil">
-          <img id="header-avatar" class="w-9 h-9 rounded-full bg-grayx-200 dark:bg-grayx-700 border border-grayx-300 dark:border-grayx-600 shadow transition hover:ring-2 hover:ring-accent" src="https://ui-avatars.com/api/?background=eee&color=23272F&name=User" alt="Usuário" referrerpolicy="no-referrer">
-        </a>
-        <button id="theme-toggle" class="p-2 rounded hover:bg-grayx-200 dark:hover:bg-grayx-700 text-grayx-400 dark:text-grayx-300" title="Mudar tema">
-          <i class="fa-solid fa-sun dark:hidden"></i>
-          <i class="fa-solid fa-moon hidden dark:inline"></i>
-        </button>
-        <button id="mobile-menu-toggle" class="md:hidden p-2 text-grayx-600 dark:text-grayx-300 hover:bg-grayx-200 dark:hover:bg-grayx-700 rounded ml-1" title="Menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-    </nav>
-    <!-- Menu mobile igual em todas telas -->
-    <div id="mobile-navbar" class="fixed top-16 left-0 w-full bg-white dark:bg-grayx-900 border-b border-grayx-200 dark:border-grayx-700 shadow-xl z-40 flex-col gap-2 px-2 py-4 hidden">
-      <a href="index.html" class="block px-6 py-3 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition">Home</a>
-      <a href="dashboard.html" class="block px-6 py-3 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition">Dashboard</a>
-      <a href="register.html" class="block px-6 py-3 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition">Cadastrar Recurso</a>
-      <a href="profile.html" class="block px-6 py-3 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition">Perfil</a>
-      <a href="conversas.html" class="block px-6 py-3 rounded text-grayx-600 dark:text-grayx-200 hover:bg-grayx-100 dark:hover:bg-grayx-700 transition">Minhas Conversas</a>
-    </div>
-  </header>
-
-  <div class="pt-24"></div>
-
-  <!-- Main Content -->
-  <main class="flex-grow container mx-auto px-4 sm:px-6 py-10">
-    <div class="max-w-5xl mx-auto">
-      <!-- Profile Header -->
-      <div id="profile-header" class="bg-white dark:bg-grayx-800 p-6 sm:p-8 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center gap-6 border border-transparent dark:border-accent/50 transition-colors">
-        <p class="text-gray-500 text-center w-full">Carregando perfil...</p>
-      </div>
-      <!-- Listagem de produtos -->
-      <div class="mt-10">
-        <h2 class="text-2xl sm:text-3xl font-semibold text-grayx-800 dark:text-accent mb-6">Meus Recursos Disponibilizados</h2>
-        <div id="user-product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <p id="products-loading" class="text-gray-500 col-span-full text-center">Carregando seus recursos...</p>
+<body class="bg-dark-bg text-gray-300 font-sans">
+  <div class="relative z-10 flex flex-col min-h-screen">
+    <header class="bg-dark-bg/80 backdrop-blur-sm border-b border-gray-800 shadow-lg shadow-cyan-glow/10 sticky top-0">
+      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-glow to-purple-glow">Eco Tech Hub</a>
+        <nav class="hidden md:flex space-x-8 items-center">
+          <a href="index.html" class="text-gray-300 hover:text-cyan-glow">Home</a>
+          <a href="dashboard.html" class="text-gray-300 hover:text-cyan-glow">Dashboard</a>
+          <a href="register.html" class="text-gray-300 hover:text-cyan-glow">Cadastrar Recurso</a>
+          <a href="profile.html" class="text-cyan-glow font-bold">Perfil</a>
+          <a href="conversas.html" class="text-gray-300 hover:text-cyan-glow">Minhas Conversas</a>
+        </nav>
+        <div class="flex items-center ml-auto md:ml-0 gap-4">
+          <div class="relative">
+            <button id="avatar-button" class="flex-shrink-0" title="Minha Conta">
+              <img id="header-avatar" class="w-9 h-9 rounded-full object-cover bg-gray-800 border-2 border-gray-700 transition hover:border-cyan-glow" src="https://ui-avatars.com/api/?background=2D3748&color=FFFFFF&name=User" alt="Usuário" referrerpolicy="no-referrer">
+            </button>
+<div id="user-menu" class="hidden absolute right-0 mt-2 w-48 bg-dark-bg border border-gray-800 rounded-lg shadow-lg py-1 fade-in">
+  <a href="profile.html" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Meu Perfil</a>
+  <button id="logout-button" class="w-full text-left block px-4 py-2 text-sm text-red-400 hover:bg-gray-800 hover:text-red-500">Sair</button>
+</div>
+          </div>
+          <button id="mobile-menu-toggle" class="md:hidden p-2 text-gray-300 hover:text-cyan-glow rounded" title="Menu"><i class="fa-solid fa-bars text-xl"></i></button>
         </div>
       </div>
+      <div id="mobile-navbar" class="md:hidden hidden flex-col border-t border-gray-800 bg-dark-bg/95 backdrop-blur-sm">
+        <a href="index.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Home</a>
+        <button id="mobile-logout-button" class="w-full text-left block px-6 py-4 text-red-400 hover:bg-gray-800 hover:text-red-500">Sair</button>
+        <a href="dashboard.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Dashboard</a>
+        <a href="register.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Cadastrar Recurso</a>
+        <a href="profile.html" class="block px-6 py-4 text-cyan-glow bg-gray-800">Perfil</a>
+        <a href="conversas.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Minhas Conversas</a>
+        <button id="mobile-logout-button" class="w-full text-left block px-6 py-4 text-red-400 hover:bg-gray-800 hover:text-red-500">Sair</button>
+      </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-6 py-12">
+      <div id="auth-gate" class="hidden text-center py-20">
+        <i class="fa-solid fa-lock text-4xl text-cyan-glow mb-4"></i>
+        <h2 class="text-2xl font-bold text-white">Acesso Restrito</h2>
+        <p class="text-gray-400 mt-2">Você precisa estar autenticado para ver esta página.</p>
+        <a href="login.html" class="mt-6 inline-block bg-cyan-glow text-dark-bg font-bold py-2 px-6 rounded-lg">Ir para Login</a>
+      </div>
+
+      <div id="loader" class="text-center py-20">
+        <i class="fa-solid fa-spinner fa-spin text-cyan-glow text-4xl"></i>
+      </div>
+
+      <div id="profile-content" class="hidden">
+        <!-- Cabeçalho (preview do perfil público) -->
+        <div id="profile-header" class="max-w-4xl mx-auto bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-8 shadow-lg fade-in">
+          <!-- preenchido via JS -->
+        </div>
+
+        <!-- Formulário de Informações do Comerciante -->
+        <section class="max-w-4xl mx-auto mt-8 bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-6">
+          <h2 class="text-xl font-bold text-white mb-4">Informações do Comerciante</h2>
+          <p class="text-sm text-gray-400 mb-6">Esses dados são mostrados no seu perfil público e nos seus anúncios.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm text-gray-300">Nome da Empresa</label>
+              <input id="in-company" type="text" class="mt-1 w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-glow" placeholder="Empresa">
+              <p class="help mt-1">Opcional. Se vazio, usamos seu nome de usuário.</p>
+            </div>
+
+            <div>
+              <label class="text-sm text-gray-300">Telefone (WhatsApp)</label>
+              <input id="in-phone" type="tel" class="mt-1 w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-glow" placeholder="Ex.: 16999999999">
+              <p class="help mt-1">Somente números com DDD. Ex.: 16987654321</p>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="text-sm text-gray-300">Site</label>
+              <input id="in-site" type="url" class="mt-1 w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-glow" placeholder="https://minhaempresa.com">
+            </div>
+
+            <div>
+              <label class="text-sm text-gray-300">LinkedIn</label>
+              <input id="in-linkedin" type="url" class="mt-1 w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-glow" placeholder="https://linkedin.com/in/usuario">
+            </div>
+
+            <div>
+              <label class="text-sm text-gray-300">Instagram</label>
+              <input id="in-instagram" type="url" class="mt-1 w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-glow" placeholder="https://instagram.com/usuario">
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="text-sm text-gray-300">Bio / Descrição</label>
+              <textarea id="in-bio" rows="4" class="mt-1 w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-glow" placeholder="Conte brevemente sobre sua empresa e o que você vende/compra."></textarea>
+            </div>
+          </div>
+
+          <div class="mt-6 flex gap-3">
+            <button id="btn-save" class="bg-gradient-to-r from-cyan-glow to-purple-glow text-dark-bg font-bold px-6 py-2 rounded-lg hover:opacity-90 transition">Salvar</button>
+            <span id="save-status" class="text-sm text-gray-400 hidden">Salvando...</span>
+          </div>
+        </section>
+
+        <!-- Meus recursos -->
+        <div class="max-w-4xl mx-auto mt-12">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-white mb-6">Meus Recursos Disponibilizados</h2>
+            <a href="register.html" class="text-sm text-cyan-glow hover:underline">Novo recurso</a>
+          </div>
+          <div id="user-product-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Cards de produtos do usuário -->
+          </div>
+        </div>
+      </div>
+
+      <div id="error-message" class="hidden text-center py-20">
+        <i class="fa-solid fa-circle-exclamation text-4xl text-red-500 mb-4"></i>
+        <h2 class="text-2xl font-bold text-white">Empresa não encontrada</h2>
+        <p class="text-gray-400 mt-2">O perfil que você está a tentar aceder não existe ou foi removido.</p>
+        <a href="index.html" class="mt-6 inline-block bg-cyan-glow text-dark-bg font-bold py-2 px-6 rounded-lg">Voltar à Homepage</a>
+      </div>
+    </main>
+
+    <footer class="bg-dark-bg/80 backdrop-blur-sm border-t border-gray-800 mt-16">
+      <div class="container mx-auto px-6 py-8 text-center text-gray-500"><p>&copy; 2025 Eco Tech Hub.</p></div>
+    </footer>
+  </div>
+
+  <!-- Modal de Confirmação para Excluir -->
+  <div id="delete-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-dark-bg border border-red-500/50 rounded-lg p-8 max-w-md w-full shadow-lg text-center fade-in">
+      <i class="fa-solid fa-triangle-exclamation text-4xl text-red-500 mb-4"></i>
+      <h2 class="text-2xl font-bold text-white">Confirmar Exclusão</h2>
+      <p class="text-gray-400 my-4">Tem certeza de que quer apagar este recurso permanentemente?</p>
+      <div class="flex gap-4 mt-6">
+        <button id="cancel-delete-btn" class="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition">Cancelar</button>
+        <button id="confirm-delete-btn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition">Sim, Apagar</button>
+      </div>
     </div>
-  </main>
+  </div>
 
-  <!-- Footer -->
-  <footer class="bg-grayx-100 dark:bg-grayx-900 text-grayx-500 dark:text-grayx-400 text-center py-6 mt-auto">
-    <p class="text-sm">&copy; 2025 Eco Tech Hub — Um futuro inteligente 🌐</p>
-  </footer>
-
-  <script>
-    // Modo escuro/claro igual padrão
-    const themeToggle = document.getElementById("theme-toggle");
-    const root = document.documentElement;
-    const applyTheme = (mode) => {
-      if (mode === 'dark') root.classList.add('dark');
-      else root.classList.remove('dark');
-      localStorage.setItem('theme', mode);
-    };
-    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(savedTheme);
-    themeToggle?.addEventListener('click', () => {
-      const now = root.classList.contains('dark') ? 'light' : 'dark';
-      applyTheme(now);
-    });
-
-    // Menu mobile igual padrão
-    const menuBtn = document.getElementById("mobile-menu-toggle");
-    const mobileNavbar = document.getElementById("mobile-navbar");
-    menuBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      mobileNavbar.classList.toggle("hidden");
-      mobileNavbar.classList.toggle("visible");
-    });
-    window.addEventListener('scroll', () => { mobileNavbar?.classList.add('hidden'); mobileNavbar?.classList.remove('visible'); });
-    const mobileMenuSearch = document.getElementById('mobile-menu-search');
-    if (mobileMenuSearch) {
-      mobileMenuSearch.addEventListener('input', e => {
-        const term = (e.target.value || '').toLowerCase();
-        document.querySelectorAll('#mobile-navbar a').forEach(link => {
-          if (link.textContent.toLowerCase().includes(term) || link.tagName !== 'A') {
-            link.style.display = "";
-          } else {
-            link.style.display = "none";
-          }
-        });
-      });
-    }
-  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, query, where, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-    const firebaseConfig = {
-      apiKey: "AIzaSyCexikls640kZgxsknXUQpHZiNEPwRf4xg",
-      authDomain: "encurta-c3642.firebaseapp.com",
-      projectId: "encurta-c3642",
-      storageBucket: "encurta-c3642.appspot.com",
-      messagingSenderId: "365232410104",
-      appId: "1:365232410104:web:d67b449427153593ec5a0d",
-      measurementId: "G-EQ6213FPJH"
-    };
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, collection, query, where, getDocs, deleteDoc, onSnapshot, setDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ======== CONFIGURE ========
+    const SERVER_HTTP = "http://localhost:8080"; // sua API Express
+        const firebaseConfig = {
+            apiKey: "AIzaSyCexikls640kZgxsknXUQpHZiNEPwRf4xg",
+            authDomain: "encurta-c3642.firebaseapp.com",
+            projectId: "encurta-c3642",
+            storageBucket: "encurta-c3642.appspot.com",
+            messagingSenderId: "365232410104",
+            appId: "1:365232410104:web:d67b449427153593ec5a0d",
+        };
+    // ===========================
+
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    // Header / menu
+    const avatarButton = document.getElementById('avatar-button');
+    const userMenu = document.getElementById('user-menu');
+    const logoutButton = document.getElementById('logout-button');
+    const mobileLogoutButton = document.getElementById('mobile-logout-button');
+    const headerAvatar = document.getElementById('header-avatar');
+    const loader = document.getElementById('loader');
+    const profileContent = document.getElementById('profile-content');
     const profileHeader = document.getElementById("profile-header");
     const userProductList = document.getElementById("user-product-list");
-    const productsLoadingMsg = document.getElementById("products-loading");
-    const headerAvatar = document.getElementById("header-avatar");
+    const errorMessage = document.getElementById('error-message');
+    const authGate = document.getElementById('auth-gate');
+    const deleteModal = document.getElementById('delete-modal');
+    const btnSave = document.getElementById('btn-save');
+    const saveStatus = document.getElementById('save-status');
 
-    function renderProfileHeader(user, productCount = 0) {
-      const nome = user.displayName || "Usuário Anônimo";
-      const email = user.email || "E-mail não informado";
-      const uid = user.uid;
-      const foto = user.photoURL || `https://ui-avatars.com/api/?background=eee&color=23272F&name=${encodeURIComponent(nome)}`;
-      headerAvatar.src = foto;
+    const inCompany = document.getElementById('in-company');
+    const inPhone = document.getElementById('in-phone');
+    const inSite = document.getElementById('in-site');
+    const inLinkedin = document.getElementById('in-linkedin');
+    const inInstagram = document.getElementById('in-instagram');
+    const inBio = document.getElementById('in-bio');
+
+    let currentUser = null;
+    let productToDeleteId = null;
+
+    function toast(msg, ms=2400) {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), ms);
+    }
+
+    avatarButton?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userMenu.classList.toggle('hidden');
+    });
+    window.addEventListener('click', () => userMenu?.classList.add('hidden'));
+    document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
+      document.getElementById('mobile-navbar')?.classList.toggle('hidden');
+    });
+
+   const handleLogout = () => { 
+    signOut(auth)
+      .then(() => {
+          window.location.href = 'login.html'; // redireciona para login
+      })
+      .catch(err => console.error("Erro ao fazer logout:", err));
+};
+logoutButton?.addEventListener('click', handleLogout);
+mobileLogoutButton?.addEventListener('click', handleLogout);
+
+    function renderProfileHeader(user, productCount = 0, userDoc = {}) {
+      const nome = user.displayName || userDoc.displayName || "Utilizador Anônimo";
+      const email = user.email || userDoc.email || "Email não fornecido";
+      const foto = user.photoURL || userDoc.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(nome)}&size=128&background=0D1117&color=00E5FF`;
+      const company = userDoc.company || '';
+      const bio = userDoc.bio || 'Bem-vindo(a) à sua conta. Aqui pode ver e gerir os recursos que a sua empresa partilhou.';
+
+      if (headerAvatar) headerAvatar.src = foto;
+
       profileHeader.innerHTML = `
-        <img src="${foto}" alt="Foto de ${nome}" class="w-24 h-24 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-accent/30 dark:border-accent shadow-md">
-        <div class="text-center sm:text-left">
-          <h1 class="text-3xl font-bold text-grayx-900 dark:text-accent">${nome}</h1>
-          <p class="text-md text-grayx-600 dark:text-grayx-200 mt-1">${email}</p>
-          <p class="text-sm text-grayx-500 mt-2 max-w-xl">
-            Bem-vindo(a) à sua conta. Aqui você pode ver e gerenciar os recursos que sua empresa compartilhou.
-          </p>
-          <div class="mt-4 flex flex-wrap justify-center sm:justify-start gap-4 text-sm">
-            <div class="bg-accent/10 text-accent px-3 py-1 rounded-full font-medium">
-              ${productCount} Recursos Partilhados
-            </div>
-            <div class="bg-grayx-100 dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 px-3 py-1 rounded-full font-mono">
-              UID: <span class="select-all">${uid}</span>
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+          <div class="flex-shrink-0 text-center">
+            <img id="profile-avatar" class="w-32 h-32 rounded-full object-cover border-4 border-cyan-glow shadow-lg mx-auto" src="${foto}" alt="Avatar de ${nome}">
+            <h1 id="profile-name" class="text-3xl font-bold text-white mt-4">${company || nome}</h1>
+          </div>
+          <div class="flex-grow text-center md:text-left">
+            <h2 class="text-xl font-bold text-gray-300 border-b border-gray-800 pb-2 mb-4">Sobre a Empresa</h2>
+            <p id="profile-bio" class="text-gray-400 mb-6">${bio}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="flex items-center gap-3 p-3 bg-gray-900/50 rounded-lg">
+                <i class="fa-solid fa-envelope text-cyan-glow fa-fw"></i>
+                <span id="profile-email">${email}</span>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-gray-900/50 rounded-lg">
+                <i class="fa-solid fa-boxes-stacked text-cyan-glow fa-fw"></i>
+                <span>${productCount} Recursos Anunciados</span>
+              </div>
             </div>
           </div>
         </div>
       `;
     }
-    function createImageCarousel(images, altText = "Imagem do recurso") {
-      if (!images.length) {
-        return `<img src="https://placehold.co/600x400/fecaca/b91c1c?text=Imagem+Indisponível" alt="${altText}" class="w-full h-48 object-cover rounded-t-2xl"/>`;
-      }
-      return `
-        <div class="w-full h-48 overflow-hidden rounded-t-2xl relative">
-          <img src="${images[0]}" alt="${altText}" class="w-full h-full object-cover"/>
-        </div>`;
-    }
+
     function renderUserProducts(products) {
       userProductList.innerHTML = '';
       if (products.length === 0) {
-        userProductList.innerHTML = `
-          <p class="text-grayx-500 col-span-full text-center">
-            Você ainda não cadastrou nenhum recurso. 
-            <a href="register.html" class="text-accent hover:underline">Cadastre o primeiro!</a>
-          </p>`;
-        return;
+        userProductList.innerHTML = `<p class="col-span-full text-center text-gray-500">Você ainda não anunciou nenhum recurso. <a href="register.html" class="text-cyan-glow hover:underline">Anuncie o primeiro!</a></p>`;
       }
+
       products.forEach((p) => {
-        const imagens = Array.isArray(p.imagens) ? p.imagens.filter(Boolean) : (p.imagem ? [p.imagem] : []);
         const card = document.createElement("div");
-        card.className = "bg-white dark:bg-grayx-800 border border-transparent dark:border-accent/40 rounded-2xl shadow flex flex-col transition";
+        card.id = `product-card-${p.id}`;
         card.innerHTML = `
-          <div class="relative group">${createImageCarousel(imagens, p.nome)}</div>
-          <div class="p-5 flex flex-col flex-grow">
-            <h4 class="text-xl font-semibold text-grayx-900 dark:text-accent mb-1 leading-snug">${p.nome || "Sem nome"}</h4>
-            <p class="text-sm text-grayx-600 dark:text-grayx-200 line-clamp-2 mb-4">${p.descricao || "Sem descrição"}</p>
-            <div class="flex justify-between items-center text-xs mb-4 gap-2">
-              <span class="bg-accent/10 text-accent px-3 py-1 rounded-full font-medium">${p.categoria || "Sem categoria"}</span>
-              <span class="bg-grayx-100 dark:bg-grayx-900 px-3 py-1 rounded-full font-medium">${p.tipo || "Sem tipo"}</span>
+          <div class="group relative">
+            <div class="absolute -inset-0.5 bg-gradient-to-r from-cyan-glow to-purple-glow rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-300"></div>
+            <div class="relative bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg overflow-hidden h-full flex flex-col">
+              <a href="produto.html?id=${p.id}" class="block">
+                <div class="overflow-hidden">
+                  <img src="${(p.imagens && p.imagens.length > 0) ? p.imagens[0] : 'https://placehold.co/600x400/0D1117/FFFFFF?text=Recurso'}" alt="${p.nome || 'Sem título'}" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform duration-300">
+                </div>
+              </a>
+              <div class="p-5 flex flex-col flex-grow">
+                <h3 class="text-xl font-bold text-white truncate mt-2">${p.nome || 'Sem Título'}</h3>
+                <div class="mt-auto pt-4 border-t border-gray-800 flex gap-2">
+                  <a href="edit-resource.html?id=${p.id}" class="flex-1 text-center bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg text-sm font-bold transition">Editar</a>
+                  <button data-product-id="${p.id}" data-product-name="${p.nome || ''}" class="delete-btn flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition">Excluir</button>
+                </div>
+              </div>
             </div>
-            <div class="bg-grayx-100 dark:bg-grayx-900 rounded-lg p-3 text-sm text-grayx-800 dark:text-grayx-100 space-y-1 border border-grayx-200 dark:border-accent/10 mb-4">
-              <p><span class="font-medium text-grayx-900 dark:text-accent">Quantidade:</span> ${p.quantidade || "1"}</p>
-              <p><span class="font-medium text-grayx-900 dark:text-accent">Endereço:</span> ${p.endereco || "Não informado"}</p>
-              <p><span class="font-medium text-grayx-900 dark:text-accent">Telefone:</span> ${p.telefone || "Não informado"}</p>
-            </div>
-            <div class="mt-auto pt-4 border-t border-grayx-100 dark:border-accent/20 flex gap-2">
-              <a href="edit-resource.html?id=${p.id}" class="flex-1 text-center bg-accent hover:bg-accent/80 text-white px-4 py-2 rounded-lg text-sm shadow transition">Editar</a>
-              <button onclick="excluirProduto('${p.id}')" class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm shadow transition">Excluir</button>
-            </div>
-          </div>`;
+          </div>
+        `;
         userProductList.appendChild(card);
       });
     }
-    function fetchUserProducts(userId, user) {
-      const productsRef = collection(db, "produtos");
-      const q = query(productsRef, where("usuarioId", "==", userId));
-      onSnapshot(q, (snapshot) => {
-        const userProducts = [];
-        snapshot.forEach(doc => {
-          const data = doc.data();
-          userProducts.push({ id: doc.id, ...data });
-        });
-        userProducts.sort((a, b) => {
-          if (!a.createdAt || !b.createdAt) return 0;
-          return b.createdAt.toDate() - a.createdAt.toDate();
-        });
-        renderUserProducts(userProducts);
-        renderProfileHeader(user, userProducts.length);
-      }, (error) => {
-        if(productsLoadingMsg) productsLoadingMsg.textContent = "Erro ao carregar seus recursos.";
-      });
-    }
-    window.excluirProduto = async function(id) {
-      const confirmar = confirm("Tem certeza que deseja excluir este recurso?");
-      if (!confirmar) return;
+
+    function onlyDigits(s=''){ return (s||'').replace(/\D+/g,''); }
+    function normUrl(u=''){
+      if(!u) return '';
       try {
-        await deleteDoc(doc(db, "produtos", id));
-        alert("Produto excluído com sucesso!");
-      } catch (err) {
-        alert("Não foi possível excluir o produto.");
-      }
+        if (!/^https?:\/\//i.test(u)) return 'https://' + u;
+        return u;
+      } catch { return u; }
     }
-    onAuthStateChanged(auth, user => {
-      if (user) {
-        renderProfileHeader(user);
-        fetchUserProducts(user.uid, user);
-      } else {
-        if (!window.location.pathname.includes("login.html")) {
-          window.location.href = "./login.html";
-        }
+
+    async function loadUserDoc(uid){
+      // tenta em "users", se não existir tenta "usuarios"
+      let ref = doc(db,'users', uid);
+      let snap = await getDoc(ref);
+      if (snap.exists()) return { ref, data: snap.data(), coll: 'users' };
+
+      ref = doc(db,'usuarios', uid);
+      snap = await getDoc(ref);
+      if (snap.exists()) return { ref, data: snap.data(), coll: 'usuarios' };
+
+      // padrão: salva em "users"
+      return { ref: doc(db,'users', uid), data: null, coll: 'users' };
+    }
+
+    // ---------- Auth boot ----------
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        loader.classList.add('hidden');
+        authGate.classList.remove('hidden');
+        return;
       }
+      currentUser = user;
+
+      // carrega perfil (users/{uid} ou usuarios/{uid})
+      const { ref: userRef, data: userDoc, coll } = await loadUserDoc(user.uid);
+
+      // Preenche form com dados existentes
+      inCompany.value   = userDoc?.company   || '';
+      inPhone.value     = userDoc?.phone     || '';
+      inSite.value      = userDoc?.site      || '';
+      inLinkedin.value  = userDoc?.linkedin  || '';
+      inInstagram.value = userDoc?.instagram || '';
+      inBio.value       = userDoc?.bio       || '';
+
+      // Produtos do usuário
+      const q = query(collection(db, "produtos"), where("usuarioId", "==", user.uid));
+      const prodSnap = await getDocs(q);
+      const userProducts = prodSnap.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }))
+        .sort((a,b) => {
+          const ta = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+          const tb = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+          return tb - ta;
+        });
+
+      renderProfileHeader(user, userProducts.length, userDoc || {});
+      renderUserProducts(userProducts);
+
+      loader.classList.add('hidden');
+      profileContent.classList.remove('hidden');
+
+      // Deletar produto
+      userProductList.addEventListener('click', async (e) => {
+        const tgt = e.target.closest('.delete-btn');
+        if (!tgt) return;
+        productToDeleteId = tgt.getAttribute('data-product-id');
+        deleteModal.classList.remove('hidden');
+      });
+
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => {
+        deleteModal.classList.add('hidden');
+        productToDeleteId = null;
+      });
+
+      document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+        if (!productToDeleteId) return;
+        try {
+          await deleteDoc(doc(db, "produtos", productToDeleteId));
+          deleteModal.classList.add('hidden');
+          productToDeleteId = null;
+          toast('Recurso excluído.');
+        } catch (err) {
+          console.error(err);
+          toast('Não foi possível excluir o produto.');
+        }
+      });
+
+      // Salvar perfil
+      btnSave.addEventListener('click', async () => {
+        if (!currentUser) return;
+
+        // saneamento
+        const payload = {
+          company:   (inCompany.value||'').trim(),
+          phone:     onlyDigits(inPhone.value),
+          site:      normUrl((inSite.value||'').trim()),
+          linkedin:  normUrl((inLinkedin.value||'').trim()),
+          instagram: normUrl((inInstagram.value||'').trim()),
+          bio:       (inBio.value||'').trim(),
+          updatedAt: new Date()
+        };
+
+        // validação simples
+        if (payload.phone && payload.phone.length < 10) {
+          toast('Telefone parece incompleto. Use DDD + número.', 2600);
+          return;
+        }
+
+        saveStatus.classList.remove('hidden');
+        try {
+          await setDoc(doc(db,'users', currentUser.uid), payload, { merge:true });
+          toast('Perfil salvo com sucesso!');
+          renderProfileHeader(currentUser, userProducts.length, { ...(userDoc||{}), ...payload });
+        } catch (e) {
+          console.error(e);
+          toast('Não foi possível salvar. Tente novamente.');
+        } finally {
+          saveStatus.classList.add('hidden');
+        }
+      });
     });
   </script>
 </body>

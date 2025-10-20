@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Produto • Eco Tech Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins','sans-serif'] },
+          colors: { 'dark-bg':'#0D1117', 'cyan-glow':'#00E5FF', 'purple-glow':'#FF00FF', 'card-bg':'rgba(13,17,23,0.5)' },
+          boxShadow: { 'cyan-neon': '0 0 15px rgba(0, 229, 255, 0.6)' },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* fundo sutil */
+    body::before{
+      content:''; position:fixed; inset:0; z-index:-10; opacity:.5;
+      background-image:
+        linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+      background-size:40px 40px;
+    }
+    .thumb-active{ outline:2px solid #00E5FF; outline-offset:2px; }
+    .toast{ position:fixed; top:16px; left:50%; transform:translateX(-50%);
+      background:rgba(17,24,39,.95); color:#fff; border:1px solid #374151; padding:10px 14px; border-radius:10px; z-index:9999; box-shadow:0 10px 25px rgba(0,0,0,.3);}
+
+    /* Shimmer skeleton */
+    @keyframes shimmer { 0%{background-position:-1000px 0} 100%{background-position:1000px 0} }
+    .skeleton{ position:relative; overflow:hidden; }
+    .skeleton::after{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);
+      transform:translateX(-100%); animation:shimmer 1.6s infinite;
+    }
+
+    /* Spinner central da imagem principal */
+    .spinner{
+      border:3px solid rgba(255,255,255,.15);
+      border-top-color: rgba(255,255,255,.7);
+      border-radius:9999px; width:38px; height:38px;
+      animation:spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="bg-dark-bg text-gray-300">
+  <!-- wrapper sem z-10 -->
+  <div class="relative flex flex-col min-h-screen">
+    <!-- Header com z-50 -->
+    <header class="z-50 bg-dark-bg/80 backdrop-blur-sm border-b border-gray-800 shadow-lg shadow-cyan-neon/10 sticky top-0">
+      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-glow to-purple-glow">Eco Tech Hub</a>
+        <nav class="hidden md:flex space-x-8 items-center">
+          <a href="index.html" class="text-gray-300 hover:text-cyan-glow">Home</a>
+          <a href="dashboard.html" class="text-gray-300 hover:text-cyan-glow">Dashboard</a>
+          <a href="register.html" class="text-gray-300 hover:text-cyan-glow">Cadastrar Recurso</a>
+          <a href="profile.html" class="text-gray-300 hover:text-cyan-glow">Perfil</a>
+          <a href="conversas.html" class="text-gray-300 hover:text-cyan-glow">Minhas Conversas</a>
+        </nav>
+        <div class="flex items-center ml-auto md:ml-0 gap-4">
+          <a href="profile.html" class="flex-shrink-0" title="Perfil">
+            <img id="header-avatar" class="w-9 h-9 rounded-full object-cover bg-gray-800 border-2 border-gray-700 transition hover:border-cyan-glow" src="https://ui-avatars.com/api/?background=2D3748&color=FFFFFF&name=User" alt="Usuário" referrerpolicy="no-referrer">
+          </a>
+          <button id="mobile-menu-toggle" class="md:hidden p-2 text-gray-300 hover:text-cyan-glow rounded" title="Menu">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <!-- menu mobile com z-40 -->
+      <div id="mobile-navbar" class="z-40 md:hidden hidden flex-col border-t border-gray-800 bg-dark-bg/95 backdrop-blur-sm">
+        <a href="index.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Home</a>
+        <a href="dashboard.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Dashboard</a>
+        <a href="register.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Cadastrar Recurso</a>
+        <a href="profile.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Perfil</a>
+        <a href="conversas.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Minhas Conversas</a>
+      </div>
+    </header>
+
+    <!-- Main com z-0 -->
+    <main class="z-0 container mx-auto px-6 py-8 flex-1">
+      <!-- SKELETON DO PRODUTO -->
+      <div id="produto-skeleton" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- coluna imagens -->
+        <section class="lg:col-span-2">
+          <div class="bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg overflow-hidden">
+            <div class="aspect-video bg-gray-900 skeleton"></div>
+            <div class="p-4 grid grid-cols-5 gap-3">
+              <div class="aspect-video bg-gray-900/70 rounded skeleton"></div>
+              <div class="aspect-video bg-gray-900/70 rounded skeleton"></div>
+              <div class="aspect-video bg-gray-900/70 rounded skeleton"></div>
+              <div class="aspect-video bg-gray-900/70 rounded skeleton hidden sm:block"></div>
+              <div class="aspect-video bg-gray-900/70 rounded skeleton hidden md:block"></div>
+            </div>
+          </div>
+        </section>
+        <!-- coluna detalhes -->
+        <aside class="space-y-6">
+          <div class="bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-6">
+            <div class="h-6 w-2/3 bg-gray-900/70 rounded skeleton mb-4"></div>
+            <div class="flex gap-2 mb-4">
+              <div class="h-6 w-20 bg-gray-900/70 rounded-full skeleton"></div>
+              <div class="h-6 w-16 bg-gray-900/70 rounded-full skeleton"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="h-16 bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-16 bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-16 bg-gray-900/70 rounded skeleton col-span-2"></div>
+            </div>
+            <div class="mt-4 space-y-2">
+              <div class="h-4 w-full bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-4 w-5/6 bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-4 w-2/3 bg-gray-900/70 rounded skeleton"></div>
+            </div>
+            <div class="mt-6 h-11 bg-gray-900/70 rounded skeleton"></div>
+          </div>
+          <div class="bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-6">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-gray-900/70 skeleton"></div>
+              <div class="flex-1">
+                <div class="h-3 w-20 bg-gray-900/70 rounded skeleton mb-2"></div>
+                <div class="h-4 w-36 bg-gray-900/70 rounded skeleton"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="not-found" class="hidden bg-gray-900/50 border border-gray-800 rounded-lg p-8 text-center">
+        <p class="text-gray-400">Produto não encontrado.</p>
+      </div>
+
+      <!-- CONTEÚDO REAL (inicia hidden p/ evitar flicker) -->
+      <div id="produto-wrap" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Coluna imagens -->
+        <section class="lg:col-span-2">
+          <div class="bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg overflow-hidden">
+            <div class="aspect-video bg-gray-900 flex items-center justify-center relative">
+              <!-- overlay spinner -->
+              <div id="img-loading" class="absolute inset-0 flex items-center justify-center">
+                <div class="spinner"></div>
+              </div>
+              <img id="img-principal" src="" alt="Imagem do produto"
+                   class="max-h-[70vh] w-full object-contain opacity-0 transition-opacity duration-300"
+                   loading="lazy" decoding="async">
+            </div>
+            <div id="thumbs" class="p-4 grid grid-cols-5 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- Coluna detalhes -->
+        <aside class="space-y-6">
+          <div class="bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-6">
+            <div class="flex items-start justify-between gap-3">
+              <h1 id="prod-nome" class="text-2xl font-bold text-white">...</h1>
+              <button id="share-link" class="text-gray-400 hover:text-cyan-glow" title="Copiar link">
+                <i class="fa-solid fa-link"></i>
+              </button>
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span id="badge-cat" class="text-xs font-semibold text-black bg-cyan-glow px-3 py-1 rounded-full">Categoria</span>
+              <span id="badge-tipo" class="text-xs font-semibold text-white bg-purple-glow/80 px-3 py-1 rounded-full">Tipo</span>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3 text-sm text-gray-300">
+              <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-3">
+                <p class="text-gray-400 text-xs">Quantidade</p>
+                <p id="prod-quant">-</p>
+              </div>
+              <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-3">
+                <p class="text-gray-400 text-xs">Valor</p>
+                <p id="prod-valor">-</p>
+              </div>
+              <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-3 col-span-2">
+                <p class="text-gray-400 text-xs">Endereço</p>
+                <p id="prod-end">-</p>
+              </div>
+            </div>
+
+            <p id="prod-desc" class="mt-5 text-gray-300"></p>
+
+            <div class="mt-6 flex items-center justify-between text-sm text-gray-400">
+              <div class="flex items-center gap-2" title="Conversas deste produto">
+                <i class="fa-solid fa-comments text-gray-400"></i>
+                <span id="chat-count">0</span>
+              </div>
+              <div class="flex items-center gap-2" title="Telefone (se informado)">
+                <i class="fa-solid fa-phone"></i>
+                <span id="prod-tel">-</span>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button id="btn-conversar" class="w-full bg-gradient-to-r from-cyan-glow to-purple-glow text-dark-bg font-bold py-3 px-4 rounded-lg hover:opacity-90 transition">
+                Conversar com o anunciante
+              </button>
+              <p id="cta-owner" class="hidden text-center text-gray-400 mt-2 text-sm">Este é o seu anúncio.</p>
+            </div>
+          </div>
+
+          <!-- Anunciante -->
+          <div class="bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-6">
+            <div class="flex items-center gap-3">
+              <img id="seller-photo" class="w-12 h-12 rounded-full object-cover border-2 border-gray-700" src="" alt="Anunciante">
+              <div>
+                <p class="text-sm text-gray-400">Anunciante</p>
+                <a id="seller-name" href="#" class="text-white font-semibold hover:text-cyan-glow">...</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- SKELETON "Outros do mesmo anunciante" (visível por padrão) -->
+      <section id="mais-anunciante-skel" class="mt-12">
+        <h2 class="text-xl font-bold text-white mb-4">Outros do mesmo anunciante</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-card-bg border border-gray-800 rounded-lg overflow-hidden">
+            <div class="aspect-video bg-gray-900/70 skeleton"></div>
+            <div class="p-4 space-y-2">
+              <div class="h-3 w-24 bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-4 w-4/5 bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-3 w-3/5 bg-gray-900/70 rounded skeleton"></div>
+            </div>
+          </div>
+          <div class="bg-card-bg border border-gray-800 rounded-lg overflow-hidden hidden md:block">
+            <div class="aspect-video bg-gray-900/70 skeleton"></div>
+            <div class="p-4 space-y-2">
+              <div class="h-3 w-24 bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-4 w-4/5 bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-3 w-3/5 bg-gray-900/70 rounded skeleton"></div>
+            </div>
+          </div>
+          <div class="bg-card-bg border border-gray-800 rounded-lg overflow-hidden hidden md:block">
+            <div class="aspect-video bg-gray-900/70 skeleton"></div>
+            <div class="p-4 space-y-2">
+              <div class="h-3 w-24 bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-4 w-4/5 bg-gray-900/70 rounded skeleton"></div>
+              <div class="h-3 w-3/5 bg-gray-900/70 rounded skeleton"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OUTROS reais (inicia hidden) -->
+      <section id="mais-anunciante" class="mt-12 hidden">
+        <h2 class="text-xl font-bold text-white mb-4">Outros do mesmo anunciante</h2>
+        <div id="mais-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg/80 backdrop-blur-sm border-t border-gray-800 mt-16">
+      <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+        <p>&copy; 2025 Eco Tech Hub. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, onSnapshot, collection, query, where, orderBy, limit, getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ====== CONFIG ======
+    const API_BASE_URL = (() => {
+      const proto = location.protocol === 'https:' ? 'https' : 'http';
+      return `${proto}://${location.hostname}:8080`; // ajuste se necessário
+    })();
+
+    // ======== CONFIGURE ========
+    const SERVER_HTTP = "http://localhost:8080"; // sua API Express (se usar)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCexikls640kZgxsknXUQpHZiNEPwRf4xg",
+      authDomain: "encurta-c3642.firebaseapp.com",
+      projectId: "encurta-c3642",
+      storageBucket: "encurta-c3642.appspot.com",
+      messagingSenderId: "365232410104",
+      appId: "1:365232410104:web:d67b449427153593ec5a0d",
+    };
+    // ===========================
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    // DOM
+    const headerAvatar = document.getElementById('header-avatar');
+    const notFound = document.getElementById('not-found');
+    const produtoWrap = document.getElementById('produto-wrap');
+
+    const imgPrincipal = document.getElementById('img-principal');
+    const imgLoader = document.getElementById('img-loading');
+    const thumbs = document.getElementById('thumbs');
+
+    const prodNome = document.getElementById('prod-nome');
+    const badgeCat = document.getElementById('badge-cat');
+    const badgeTipo = document.getElementById('badge-tipo');
+    const prodQuant = document.getElementById('prod-quant');
+    const prodValor = document.getElementById('prod-valor');
+    const prodEnd = document.getElementById('prod-end');
+    const prodDesc = document.getElementById('prod-desc');
+    const prodTel = document.getElementById('prod-tel');
+    const shareLink = document.getElementById('share-link');
+
+    const chatCount = document.getElementById('chat-count');
+    const btnConversar = document.getElementById('btn-conversar');
+    const ctaOwner = document.getElementById('cta-owner');
+
+    const sellerPhoto = document.getElementById('seller-photo');
+    const sellerName = document.getElementById('seller-name');
+
+    const maisSection = document.getElementById('mais-anunciante');
+    const maisGrid = document.getElementById('mais-grid');
+
+    // Skeleton refs
+    const produtoSkeleton = document.getElementById('produto-skeleton');
+    const maisSkel = document.getElementById('mais-anunciante-skel');
+
+    document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
+      document.getElementById('mobile-navbar')?.classList.toggle('hidden');
+    });
+
+    function toast(t, ms=2200){
+      const el=document.createElement('div');
+      el.className='toast'; el.textContent=t;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), ms);
+    }
+
+    // Estado auth
+    let currentUser = null;
+    onAuthStateChanged(auth, user => {
+      currentUser = user || null;
+      if (user) {
+        headerAvatar.src = user.photoURL || `https://ui-avatars.com/api/?background=00E5FF&color=0D1117&name=${encodeURIComponent(user.displayName||'Usuário')}`;
+      } else {
+        headerAvatar.src = 'https://ui-avatars.com/api/?background=2D3748&color=FFFFFF&name=User';
+      }
+    });
+
+    // Utils
+    function fmtBRL(v){
+      if (v===undefined || v===null || v==='') return '-';
+      const n = Number(v);
+      if (Number.isNaN(n)) return String(v);
+      return n.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+    }
+
+    function showSkeleton(){
+      produtoSkeleton.classList.remove('hidden');
+      produtoWrap.classList.add('hidden');
+      notFound.classList.add('hidden');
+      maisSkel.classList.remove('hidden');
+      maisSection.classList.add('hidden');
+    }
+    function hideSkeleton(){
+      produtoSkeleton.classList.add('hidden');
+      produtoWrap.classList.remove('hidden');
+    }
+
+    function montarThumbs(imagens=[], principalIndex=0){
+      thumbs.innerHTML='';
+      if (!imagens.length){
+        imgLoader?.classList.add('hidden');
+        imgPrincipal.src = `https://placehold.co/800x450/0D1117/FFFFFF?text=Sem+Imagem`;
+        imgPrincipal.classList.remove('opacity-0');
+        return;
+      }
+      imgLoader?.classList.remove('hidden');
+      imgPrincipal.classList.add('opacity-0');
+      imgPrincipal.src = imagens[principalIndex] || imagens[0];
+
+      imagens.forEach((url,i)=>{
+        const t=document.createElement('button');
+        t.className='aspect-video bg-gray-900 border border-gray-800 rounded overflow-hidden';
+        t.innerHTML=`<img src="${url}" class="w-full h-full object-cover" alt="thumb ${i+1}">`;
+        if (i===principalIndex) t.classList.add('thumb-active');
+        t.addEventListener('click', ()=>{
+          [...thumbs.children].forEach(ch=>ch.classList.remove('thumb-active'));
+          t.classList.add('thumb-active');
+          imgLoader?.classList.remove('hidden');
+          imgPrincipal.classList.add('opacity-0');
+          imgPrincipal.src = url;
+        });
+        thumbs.appendChild(t);
+      });
+    }
+
+    // Fade-in/Spinner da imagem principal
+    imgPrincipal.addEventListener('load', () => {
+      imgPrincipal.classList.remove('opacity-0');
+      imgLoader?.classList.add('hidden');
+    });
+    imgPrincipal.addEventListener('error', () => {
+      imgLoader?.classList.add('hidden');
+    });
+
+    // Abrir/ criar chat
+    async function openOrStartChat(prod){
+      if (!currentUser){
+        window.location.href='login.html'; return;
+      }
+      if (!prod?.usuarioId){ toast('Sem anunciante.'); return; }
+      if (prod.usuarioId === currentUser.uid){
+        toast('Este é o seu anúncio.'); return;
+      }
+      try{
+        const participants = [currentUser.uid, prod.usuarioId];
+        const usuariosInfo = {
+          [currentUser.uid]: {
+            nome: currentUser.displayName || "Usuário",
+            foto: currentUser.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.displayName||'U')}&background=00E5FF&color=0D1117`
+          },
+          [prod.usuarioId]: {
+            nome: prod.userName || "Usuário",
+            foto: prod.userPhoto || `https://ui-avatars.com/api/?name=${encodeURIComponent(prod.userName||'U')}&background=374151&color=fff`
+          }
+        };
+        const resp = await fetch(`${API_BASE_URL}/create-chat`, {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({
+            participants,
+            produtoId: prod.id,
+            produtoNome: prod.nome || "Recurso",
+            usuariosInfo
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok){
+          console.error('create-chat error:', data);
+          toast(data?.error || 'Falha ao abrir conversa.', 3000);
+          return;
+        }
+        if (!data.chatId){ toast('Sem chatId na resposta.'); return; }
+        window.location.href = `chat.html?id=${encodeURIComponent(data.chatId)}`;
+      }catch(e){
+        console.error(e);
+        toast('Erro ao abrir/criar conversa.', 3000);
+      }
+    }
+
+    // ---------- Fluxo principal ----------
+    const params = new URLSearchParams(location.search);
+    const produtoId = params.get('id');
+
+    showSkeleton();
+
+    if (!produtoId){
+      produtoSkeleton.classList.add('hidden');
+      notFound.classList.remove('hidden');
+      produtoWrap.classList.add('hidden');
+      maisSkel.classList.add('hidden');
+      maisSection.classList.add('hidden');
+    } else {
+      const pRef = doc(db, 'produtos', produtoId);
+      const snap = await getDoc(pRef);
+      if (!snap.exists()){
+        produtoSkeleton.classList.add('hidden');
+        notFound.classList.remove('hidden');
+        produtoWrap.classList.add('hidden');
+        maisSkel.classList.add('hidden');
+        maisSection.classList.add('hidden');
+      } else {
+        const p = { id: snap.id, ...snap.data() };
+
+        document.title = `${p.nome || 'Produto'} • Eco Tech Hub`;
+
+        montarThumbs(p.imagens || []);
+
+        prodNome.textContent = p.nome || 'Sem título';
+        badgeCat.textContent = p.categoria || 'Sem categoria';
+        badgeTipo.textContent = p.tipo || 'Venda';
+        prodQuant.textContent = (p.quantidade ?? 1) + ' unid.';
+        prodValor.textContent = p.valor ? fmtBRL(p.valor) : '-';
+        prodEnd.textContent = p.endereco || '-';
+        prodTel.textContent = p.telefone || '-';
+        prodDesc.textContent = p.descricao || 'Sem descrição.';
+
+        let sellerDisplay = p.userName;
+        let sellerPhotoUrl = p.userPhoto;
+        if ((!sellerDisplay || !sellerPhotoUrl) && p.usuarioId){
+          try{
+            const uSnap = await getDoc(doc(db,'users', p.usuarioId));
+            const u = uSnap.exists()? uSnap.data(): null;
+            sellerDisplay = sellerDisplay || u?.displayName || 'Anunciante';
+            sellerPhotoUrl = sellerPhotoUrl || u?.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(sellerDisplay)}&background=374151&color=fff`;
+          }catch{}
+        }
+        sellerDisplay = sellerDisplay || 'Anunciante';
+        sellerPhotoUrl = sellerPhotoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(sellerDisplay)}&background=374151&color=fff`;
+
+        sellerName.textContent = sellerDisplay;
+        sellerName.href = p.usuarioId ? `perfilEmpresa.html?id=${p.usuarioId}` : '#';
+        sellerPhoto.src = sellerPhotoUrl;
+
+        const isOwner = currentUser?.uid && currentUser.uid === p.usuarioId;
+        if (isOwner){
+          btnConversar.disabled = true;
+          btnConversar.classList.add('cursor-not-allowed','opacity-60');
+          ctaOwner.classList.remove('hidden');
+        }
+        btnConversar.addEventListener('click', () => openOrStartChat(p));
+
+        const qChats = query(collection(db,'chats'), where('produtoId','==', p.id));
+        onSnapshot(qChats, (qs)=>{ chatCount.textContent = String(qs.size || 0); });
+
+        hideSkeleton(); // exibe conteúdo real
+
+        // Outros do mesmo anunciante
+        if (p.usuarioId){
+          const qMais = query(
+            collection(db,'produtos'),
+            where('usuarioId','==', p.usuarioId),
+            orderBy('createdAt','desc'),
+            limit(6)
+          );
+          const maisSnap = await getDocs(qMais);
+          const itens = maisSnap.docs
+            .map(d=>({ id:d.id, ...d.data() }))
+            .filter(d=> d.id !== p.id)
+            .slice(0,3);
+
+          if (itens.length){
+            maisSkel.classList.add('hidden');
+            maisSection.classList.remove('hidden');
+            itens.forEach(it=>{
+              const img = (it.imagens && it.imagens[0]) || `https://placehold.co/600x400/0D1117/FFFFFF?text=${encodeURIComponent(it.categoria || 'Recurso')}`;
+              const card = document.createElement('a');
+              card.href = `produto.html?id=${it.id}`;
+              card.className = "group block bg-card-bg border border-gray-800 rounded-lg overflow-hidden hover:border-cyan-glow/50 transition";
+              card.innerHTML = `
+                <div class="aspect-video overflow-hidden">
+                  <img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="${it.nome||'Recurso'}">
+                </div>
+                <div class="p-4">
+                  <p class="text-xs text-gray-400 mb-1">${it.categoria || 'Sem categoria'}</p>
+                  <h3 class="font-semibold text-white truncate">${it.nome || 'Sem título'}</h3>
+                  <p class="text-sm text-gray-400 mt-1 line-clamp-2">${it.descricao || ''}</p>
+                </div>`;
+              maisGrid.appendChild(card);
+            });
+          } else {
+            maisSkel.classList.add('hidden');
+            maisSection.classList.add('hidden');
+          }
+        } else {
+          maisSkel.classList.add('hidden');
+          maisSection.classList.add('hidden');
+        }
+
+        // compartilhar link
+        shareLink.addEventListener('click', async ()=>{
+          const url = location.href;
+          try{
+            await navigator.clipboard.writeText(url);
+            toast('Link copiado!');
+          }catch{
+            toast('Não foi possível copiar o link.');
+          }
+        });
+      }
+    }
+  </script>
+</body>
+</html>

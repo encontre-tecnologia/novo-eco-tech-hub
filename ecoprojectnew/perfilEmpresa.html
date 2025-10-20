@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfil da Empresa • Eco Tech Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins','sans-serif'] },
+          colors: { 'dark-bg':'#0D1117', 'cyan-glow':'#00E5FF', 'purple-glow':'#FF00FF', 'card-bg':'rgba(13,17,23,0.5)' },
+          boxShadow: { 'cyan-neon':'0 0 15px rgba(0,229,255,.6)', 'purple-neon':'0 0 15px rgba(255,0,255,.6)'}
+        }
+      }
+    }
+  </script>
+  <style>
+    body::before{
+      content:''; position:fixed; inset:0; z-index:-10; opacity:.5;
+      background-image:
+        linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+      background-size:40px 40px;
+    }
+    .status-dot{ width:10px; height:10px; border-radius:9999px; display:inline-block; box-shadow:0 0 0 2px #0D1117 }
+    .online{ background:#22c55e } .offline{ background:#ef4444 }
+    .toast{ position:fixed; top:16px; left:50%; transform:translateX(-50%); background:rgba(17,24,39,.95); color:#fff; border:1px solid #374151; padding:10px 14px; border-radius:10px; z-index:9999; box-shadow:0 10px 25px rgba(0,0,0,.3);}    
+  </style>
+</head>
+<body class="bg-dark-bg text-gray-300">
+  <div class="relative z-10 flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-dark-bg/80 backdrop-blur-sm border-b border-gray-800 shadow-lg shadow-cyan-glow/10">
+      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-glow to-purple-glow">Eco Tech Hub</a>
+        <nav class="hidden md:flex space-x-8 items-center">
+          <a href="index.html" class="text-gray-300 hover:text-cyan-glow">Home</a>
+          <a href="dashboard.html" class="text-gray-300 hover:text-cyan-glow">Dashboard</a>
+          <a href="register.html" class="text-gray-300 hover:text-cyan-glow">Cadastrar Recurso</a>
+          <a href="profile.html" class="text-gray-300 hover:text-cyan-glow">Perfil</a>
+          <a href="conversas.html" class="text-gray-300 hover:text-cyan-glow">Minhas Conversas</a>
+        </nav>
+        <div class="flex items-center ml-auto md:ml-0 gap-4">
+          <a href="profile.html" class="flex-shrink-0" title="Perfil">
+            <img id="header-avatar" class="w-9 h-9 rounded-full object-cover bg-gray-800 border-2 border-gray-700 transition hover:border-cyan-glow" src="https://ui-avatars.com/api/?background=2D3748&color=FFFFFF&name=User" alt="Usuário" referrerpolicy="no-referrer">
+          </a>
+          <button id="mobile-menu-toggle" class="md:hidden p-2 text-gray-300 hover:text-cyan-glow rounded" title="Menu"><i class="fa-solid fa-bars text-xl"></i></button>
+        </div>
+      </div>
+      <div id="mobile-navbar" class="md:hidden hidden flex-col border-t border-gray-800">
+        <a href="index.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Home</a>
+        <a href="dashboard.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Dashboard</a>
+        <a href="register.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Cadastrar Recurso</a>
+        <a href="profile.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Perfil</a>
+        <a href="conversas.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Minhas Conversas</a>
+      </div>
+    </header>
+
+    <!-- Banner/hero -->
+    <section class="relative">
+      <div class="h-40 md:h-56 bg-gradient-to-r from-cyan-glow/20 to-purple-glow/20 border-b border-gray-800"></div>
+      <div class="container mx-auto px-6 -mt-10 md:-mt-12">
+        <div class="flex items-end gap-4">
+          <img id="company-avatar" class="w-24 h-24 md:w-28 md:h-28 rounded-2xl object-cover border-4 border-dark-bg shadow-xl" src="https://ui-avatars.com/api/?background=374151&color=fff&name=Empresa" alt="Empresa">
+          <div class="pb-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="company-name" class="text-2xl md:text-3xl font-bold text-white">Empresa</h1>
+              <span id="verify-badge" class="hidden text-cyan-glow" title="Verificada"><i class="fa-solid fa-certificate"></i></span>
+              <span id="presence" class="text-xs text-gray-400 flex items-center gap-1">
+                <span id="presence-dot" class="status-dot offline"></span>
+                <span id="presence-text">offline</span>
+              </span>
+            </div>
+            <p id="company-tagline" class="text-gray-400 text-sm">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conteúdo -->
+    <main class="container mx-auto px-6 py-8 flex-1">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Lado esquerdo: sobre/contatos -->
+        <aside class="space-y-6 lg:col-span-1">
+          <div class="bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-6">
+            <h2 class="text-white font-semibold mb-3">Sobre</h2>
+            <p id="company-bio" class="text-gray-300 text-sm">Sem descrição.</p>
+          </div>
+
+          <div class="bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-6">
+            <h3 class="text-white font-semibold mb-4">Contatos</h3>
+            <ul class="space-y-3 text-sm">
+              <!-- Observação: só mostramos os itens que tiverem valor -->
+              <li id="li-email" class="hidden flex items-center gap-2">
+                <i class="fa-solid fa-envelope text-gray-400"></i>
+                <a id="contact-email" class="link-chip" href="#">E‑mail</a>
+              </li>
+              <li id="li-phone" class="hidden flex items-center gap-2">
+                <i class="fa-solid fa-phone text-gray-400"></i>
+                <a id="contact-phone" class="link-chip" href="#">Telefone</a>
+              </li>
+              <li id="li-site" class="hidden flex items-center gap-2">
+                <i class="fa-solid fa-globe text-gray-400"></i>
+                <a id="contact-site" class="link-chip" target="_blank" rel="noopener noreferrer">Site</a>
+              </li>
+              <li id="li-linkedin" class="hidden flex items-center gap-2">
+                <i class="fa-brands fa-linkedin text-gray-400"></i>
+                <a id="contact-linkedin" class="link-chip" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </li>
+              <li id="li-instagram" class="hidden flex items-center gap-2">
+                <i class="fa-brands fa-instagram text-gray-400"></i>
+                <a id="contact-instagram" class="link-chip" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-6">
+            <h3 class="text-white font-semibold mb-4">Métricas</h3>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-3">
+                <p class="text-xs text-gray-400">Produtos</p>
+                <p id="metric-produtos" class="text-xl font-bold text-white">0</p>
+              </div>
+              <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-3">
+                <p class="text-xs text-gray-400">Conversas</p>
+                <p id="metric-chats" class="text-xl font-bold text-white">0</p>
+              </div>
+              <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-3">
+                <p class="text-xs text-gray-400">Verificada</p>
+                <p id="metric-verified" class="text-xl font-bold text-white">—</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Lado direito: produtos -->
+        <section class="lg:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="produtos-heading" class="text-white font-semibold text-lg">Produtos</h2>
+            <div class="text-sm text-gray-400">Ordenados por mais recentes</div>
+          </div>
+          <div id="grid-produtos" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- cards aqui -->
+          </div>
+
+          <div id="empty-state" class="hidden bg-gray-900/50 border border-gray-800 rounded-lg p-10 text-center text-gray-500 mt-4">
+            Nenhum recurso publicado aqui.
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg/80 backdrop-blur-sm border-t border-gray-800 mt-16">
+      <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+        <p>&copy; 2025 Eco Tech Hub. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, onSnapshot, collection, query, where, orderBy, getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ====== CONFIG ======
+    const API_BASE_URL = (() => {
+      const proto = location.protocol === 'https:' ? 'https' : 'http';
+      return `${proto}://${location.hostname}:8080`;
+    })();
+    // ======== CONFIGURE ========
+    const SERVER_HTTP = "http://localhost:8080"; // sua API Express
+    const firebaseConfig = {
+      apiKey: "AIzaSyCexikls640kZgxsknXUQpHZiNEPwRf4xg",
+      authDomain: "encurta-c3642.firebaseapp.com",
+      projectId: "encurta-c3642",
+      storageBucket: "encurta-c3642.appspot.com",
+      messagingSenderId: "365232410104",
+      appId: "1:365232410104:web:d67b449427153593ec5a0d",
+    };
+    // ===========================
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    // Header mobile
+    document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
+      document.getElementById('mobile-navbar')?.classList.toggle('hidden');
+    });
+
+    const headerAvatar = document.getElementById('header-avatar');
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        headerAvatar.src = user.photoURL || `https://ui-avatars.com/api/?background=00E5FF&color=0D1117&name=${encodeURIComponent(user.displayName||'Usuário')}`;
+      } else {
+        headerAvatar.src = 'https://ui-avatars.com/api/?background=2D3748&color=FFFFFF&name=User';
+      }
+    });
+
+    function toast(t,ms=2200){ const el=document.createElement('div'); el.className='toast'; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),ms); }
+
+    // DOM refs
+    const avatarEl = document.getElementById('company-avatar');
+    const nameEl = document.getElementById('company-name');
+    const taglineEl = document.getElementById('company-tagline');
+    const verifyBadge = document.getElementById('verify-badge');
+    const presenceDot = document.getElementById('presence-dot');
+    const presenceText = document.getElementById('presence-text');
+
+    const bioEl = document.getElementById('company-bio');
+
+    // Contatos
+    const emailEl = document.getElementById('contact-email');
+    const phoneEl = document.getElementById('contact-phone');
+    const siteEl = document.getElementById('contact-site');
+    const linkedinEl = document.getElementById('contact-linkedin');
+    const instagramEl = document.getElementById('contact-instagram');
+
+    const liEmail = document.getElementById('li-email');
+    const liPhone = document.getElementById('li-phone');
+    const liSite = document.getElementById('li-site');
+    const liLinkedin = document.getElementById('li-linkedin');
+    const liInstagram = document.getElementById('li-instagram');
+
+    // Métricas
+    const mProdutos = document.getElementById('metric-produtos');
+    const mChats = document.getElementById('metric-chats');
+    const mVerified = document.getElementById('metric-verified');
+
+    // Produtos
+    const produtosHeading = document.getElementById('produtos-heading');
+    const grid = document.getElementById('grid-produtos');
+    const emptyState = document.getElementById('empty-state');
+
+    // Utils
+    function setPresenceUI(online){
+      presenceDot.classList.toggle('online', !!online);
+      presenceDot.classList.toggle('offline', !online);
+      presenceText.textContent = online ? 'online' : 'offline';
+    }
+
+    function fmtCurrencyBR(v){
+      const n = Number(v);
+      if (Number.isNaN(n)) return '-';
+      return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    }
+
+    // Estilização única para links de contato
+    const linkChipClasses = 'link-chip inline-flex items-center px-3 py-1 rounded-full border border-gray-700 hover:border-cyan-glow/70 hover:shadow-cyan-neon/30 transition text-gray-200 hover:text-white text-sm';
+    document.querySelectorAll('.link-chip').forEach(a => a.className = linkChipClasses);
+
+    // Helpers de contato: só exibir se houver valor e usar rótulo da rede
+    function setContact(label, value, anchorEl, liEl, {prefix=null, external=false}={}){
+      if (value){
+        anchorEl.textContent = label; // nome da rede
+        anchorEl.href = prefix ? `${prefix}${value}` : value;
+        if (external){
+          anchorEl.setAttribute('target','_blank');
+          anchorEl.setAttribute('rel','noopener noreferrer');
+        }
+        liEl.classList.remove('hidden');
+      } else {
+        liEl.classList.add('hidden');
+      }
+    }
+
+    // Query param
+    const params = new URLSearchParams(location.search);
+    const userId = params.get('id');
+
+    if (!userId){
+      toast('ID do anunciante não informado.');
+    } else {
+      // Perfil (users/{id})
+      const userRef = doc(db, 'users', userId);
+      const userSnap = await getDoc(userRef);
+      let userData = userSnap.exists() ? userSnap.data() : null;
+
+      if (!userData){
+        // fallback: alguns projetos usam "usuarios"
+        try{
+          const altRef = doc(db,'usuarios', userId);
+          const altSnap = await getDoc(altRef);
+          if (altSnap.exists()) userData = altSnap.data();
+        }catch{}
+      }
+
+      const displayName = userData?.displayName || userData?.nome || 'Perfil';
+      const photoURL = userData?.photoURL || userData?.foto || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=374151&color=fff`;
+
+      // Topo
+      nameEl.textContent = displayName;
+      avatarEl.src = photoURL;
+      taglineEl.textContent = userData?.company || userData?.tagline || '—';
+      verifyBadge.classList.toggle('hidden', !userData?.isVerified);
+
+      // Contatos (somente nome da rede + clique)
+      bioEl.textContent = userData?.bio || 'Sem descrição.';
+      setContact('E‑mail', userData?.email, emailEl, liEmail, {prefix:'mailto:'});
+      setContact('Telefone', userData?.phone, phoneEl, liPhone, {prefix:'tel:'});
+      setContact('Site', userData?.site, siteEl, liSite, {external:true});
+      setContact('LinkedIn', userData?.linkedin, linkedinEl, liLinkedin, {external:true});
+      setContact('Instagram', userData?.instagram, instagramEl, liInstagram, {external:true});
+
+      // Métricas
+      mVerified.textContent = userData?.isVerified ? 'Sim' : 'Não';
+
+      // Presença (presencas/{id})
+      onSnapshot(doc(db,'presencas', userId), (ps)=>{
+        const p = ps.data() || {};
+        setPresenceUI(!!p.online);
+      });
+
+      // Produtos do perfil (título sem a palavra "Anunciante")
+      produtosHeading.textContent = displayName; // << apenas o nome
+
+      const qProd = query(
+        collection(db,'produtos'),
+        where('usuarioId','==', userId),
+        orderBy('createdAt','desc')
+      );
+      const prodSnap = await getDocs(qProd);
+      const prods = prodSnap.docs.map(d => ({ id:d.id, ...d.data() }));
+
+      mProdutos.textContent = String(prods.length);
+      emptyState.classList.toggle('hidden', prods.length>0);
+
+      // Para a soma total de chats, criaremos listeners por produto e vamos somando
+      let totalChats = 0;
+      const perProdCount = new Map(); // produtoId -> count
+
+      function updateTotal(prodId, newCount){
+        perProdCount.set(prodId, newCount);
+        let sum = 0;
+        perProdCount.forEach(v => sum += (v||0));
+        totalChats = sum;
+        mChats.textContent = String(totalChats);
+      }
+
+      // Render cards
+      for (const p of prods){
+        const img = (p.imagens && p.imagens[0]) || `https://placehold.co/600x400/0D1117/FFFFFF?text=${encodeURIComponent(p.categoria || 'Recurso')}`;
+        const card = document.createElement('a');
+        card.href = `produto.html?id=${p.id}`;
+        card.className = "group block bg-card-bg border border-gray-800 rounded-lg overflow-hidden hover:border-cyan-glow/50 transition h-full";
+        card.innerHTML = `
+          <div class="aspect-video overflow-hidden">
+            <img src="${img}" alt="${p.nome||'Recurso'}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-4 flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-semibold text-black bg-cyan-glow px-2 py-0.5 rounded-full">${p.categoria || 'Sem categoria'}</span>
+              <span class="text-[11px] font-semibold text-white bg-purple-glow/80 px-2 py-0.5 rounded-full">${p.tipo || 'Venda'}</span>
+            </div>
+            <h3 class="font-semibold text-white truncate">${p.nome || 'Sem título'}</h3>
+            <p class="text-sm text-gray-400 line-clamp-2">${p.descricao || ''}</p>
+            <div class="mt-1 flex items-center justify-between text-xs text-gray-400">
+              <span class="flex items-center gap-1.5"><i class="fa-solid fa-box-archive"></i>${p.quantidade ?? 1} unid.</span>
+              <span class="flex items-center gap-1.5"><i class="fa-solid fa-comments"></i><span class="chat-count" data-prod-id="${p.id}">0</span></span>
+            </div>
+            ${p.valor ? `<div class="text-sm text-white font-semibold">${fmtCurrencyBR(p.valor)}</div>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+
+        // contador ao vivo de chats do produto
+        const spanCount = card.querySelector('.chat-count');
+        const qChats = query(collection(db,'chats'), where('produtoId','==', p.id));
+        onSnapshot(qChats, (qs)=>{
+          const c = qs.size || 0;
+          spanCount.textContent = String(c);
+          updateTotal(p.id, c);
+        }, (err)=>{
+          console.error('Erro ao contar chats do produto', p.id, err);
+          spanCount.textContent = "0";
+          updateTotal(p.id, 0);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

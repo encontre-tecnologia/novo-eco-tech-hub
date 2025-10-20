@@ -1,254 +1,580 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Cadastrar Recurso - ReMarket</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anunciar Recurso - Eco Tech Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            darkbg: "#18181b",
-            grayx: {
-              50: "#f3f4f6",
-              100: "#e5e7eb",
-              200: "#d1d5db",
-              300: "#9ca3af",
-              400: "#6b7280",
-              500: "#4b5563",
-              600: "#374151",
-              700: "#23272F",
-              800: "#18181b",
-              900: "#111112",
-            },
-            accent: "#38bdf8"
-          }
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+          colors: { 'dark-bg': '#0D1117', 'cyan-glow': '#00E5FF', 'purple-glow': '#FF00FF', 'card-bg': 'rgba(13, 17, 23, 0.5)' },
+          boxShadow: { 'cyan-neon': '0 0 15px rgba(0, 229, 255, 0.6)', 'purple-neon': '0 0 15px rgba(255, 0, 255, 0.6)' },
         }
       }
     }
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    #header-avatar { object-fit: cover; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 1s ease-out forwards; }
+    #particle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -10; }
+    .dropzone { border: 2px dashed #374151; border-radius: 12px; }
+    .dropzone.dragover { border-color: #00E5FF; background: rgba(0,229,255,.06); }
   </style>
 </head>
-<body class="bg-white dark:bg-darkbg text-grayx-900 dark:text-grayx-50 min-h-screen">
+<body class="bg-dark-bg text-gray-300">
+  <canvas id="particle-canvas"></canvas>
 
-  <!-- HEADER igual dashboard -->
-  <header class="w-full fixed top-0 left-0 z-50 bg-white/90 dark:bg-grayx-900/95 shadow-sm border-b border-grayx-200 dark:border-grayx-700 backdrop-blur-xl">
-    <nav class="container mx-auto max-w-7xl px-4 flex items-center justify-between h-16">
-      <div class="flex items-center gap-3">
-        <span class="text-xl">♻️</span>
-        <span class="text-xl font-bold tracking-wider text-grayx-900 dark:text-grayx-50 ml-2">ReMarket</span>
+  <!-- wrapper sem z-10 -->
+  <div class="relative flex flex-col min-h-screen">
+    <!-- header com z-50 -->
+    <header class="z-50 bg-dark-bg/80 backdrop-blur-sm border-b border-gray-800 shadow-lg shadow-cyan-glow/10 sticky top-0">
+      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-glow to-purple-glow">Eco Tech Hub</a>
+        <nav class="hidden md:flex space-x-8 items-center">
+          <a href="index.html" class="text-gray-300 hover:text-cyan-glow">Home</a>
+          <a href="dashboard.html" class="text-gray-300 hover:text-cyan-glow">Dashboard</a>
+          <a href="register.html" class="text-cyan-glow font-bold">Cadastrar Recurso</a>
+          <a href="profile.html" class="text-gray-300 hover:text-cyan-glow">Perfil</a>
+          <a href="conversas.html" class="text-gray-300 hover:text-cyan-glow">Minhas Conversas</a>
+        </nav>
+        <div class="flex items-center ml-auto md:ml-0 gap-4">
+          <a href="profile.html" class="flex-shrink-0" title="Perfil">
+            <img id="header-avatar" class="w-9 h-9 rounded-full object-cover bg-gray-800 border-2 border-gray-700 transition hover:border-cyan-glow" src="https://ui-avatars.com/api/?background=2D3748&color=FFFFFF&name=User" alt="Usuário" referrerpolicy="no-referrer">
+          </a>
+          <button id="mobile-menu-toggle" class="md:hidden p-2 text-gray-300 hover:text-cyan-glow rounded" title="Menu"><i class="fa-solid fa-bars text-xl"></i></button>
+        </div>
       </div>
-      <div class="hidden md:flex gap-2 flex-wrap items-center">
-        <a href="index.html" class="px-4 py-2 rounded text-grayx-600 dark:text-grayx-200 hover:text-grayx-900 hover:bg-grayx-100 dark:hover:text-grayx-50 dark:hover:bg-grayx-700 transition font-semibold">Home</a>
-        <a href="dashboard.html" class="px-4 py-2 rounded text-grayx-600 dark:text-grayx-200 hover:text-grayx-900 hover:bg-grayx-100 dark:hover:text-grayx-50 dark:hover:bg-grayx-700 transition font-semibold">Dashboard</a>
-        <a href="register.html" class="px-4 py-2 rounded text-accent font-bold bg-accent/10 dark:bg-accent/20">Cadastrar Recurso</a>
-        <a href="profile.html" class="px-4 py-2 rounded text-grayx-600 dark:text-grayx-200 hover:text-grayx-900 hover:bg-grayx-100 dark:hover:text-grayx-50 dark:hover:bg-grayx-700 transition">Perfil</a>
-        <a href="conversas.html" class="px-4 py-2 rounded text-grayx-600 dark:text-grayx-200 hover:text-grayx-900 hover:bg-grayx-100 dark:hover:text-grayx-50 dark:hover:bg-grayx-700 transition">Minhas Conversas</a>
+      <!-- menu mobile com z-40 -->
+      <div id="mobile-navbar" class="z-40 md:hidden hidden flex-col border-t border-gray-800 bg-dark-bg/95 backdrop-blur-sm">
+        <a href="index.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Home</a>
+        <a href="dashboard.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Dashboard</a>
+        <a href="register.html" class="block px-6 py-4 text-cyan-glow bg-gray-800">Cadastrar Recurso</a>
+        <a href="profile.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Perfil</a>
+        <a href="conversas.html" class="block px-6 py-4 text-gray-300 hover:bg-gray-800 hover:text-cyan-glow">Minhas Conversas</a>
       </div>
-      <div class="flex items-center ml-auto md:ml-0 gap-2">
-        <a href="profile.html" class="flex-shrink-0" title="Perfil">
-          <img id="header-avatar" class="w-9 h-9 rounded-full bg-grayx-200 dark:bg-grayx-700 border border-grayx-300 dark:border-grayx-600 shadow transition hover:ring-2 hover:ring-accent" src="https://ui-avatars.com/api/?background=eee&color=23272F&name=User" alt="Usuário" referrerpolicy="no-referrer">
-        </a>
-        <button id="theme-toggle" class="p-2 rounded hover:bg-grayx-200 dark:hover:bg-grayx-700 text-grayx-400 dark:text-grayx-300" title="Modo Claro/Escuro">
-          <i class="fa-solid fa-sun dark:hidden"></i>
-          <i class="fa-solid fa-moon hidden dark:inline"></i>
-        </button>
-        <button id="mobile-menu-toggle" class="md:hidden p-2 text-grayx-600 dark:text-grayx-300 hover:bg-grayx-200 dark:hover:bg-grayx-700 rounded ml-1" title="Menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-    </nav>
-  </header>
-  <div class="pt-24"></div>
+    </header>
 
-  <main class="flex-1 flex justify-center items-start">
-    <div class="container mx-auto px-4 sm:px-6 py-10 max-w-2xl w-full">
-      <div class="bg-white dark:bg-grayx-800 p-6 sm:p-8 rounded-2xl shadow-lg border border-transparent dark:border-accent/50">
-        <h2 class="text-2xl font-bold mb-6 text-grayx-900 dark:text-accent">Detalhes do Recurso</h2>
+    <!-- main com z-0 -->
+    <main class="z-0 flex-grow container mx-auto px-6 py-12 flex items-center justify-center">
+      <!-- Gate de Autenticação -->
+      <div id="auth-gate" class="hidden w-full max-w-2xl bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-8 shadow-lg text-center fade-in">
+        <h1 class="text-3xl font-bold text-white">Acesso Restrito</h1>
+        <p class="text-gray-400 mt-4 mb-6">Você precisa de estar autenticado para anunciar um novo recurso na plataforma.</p>
+        <a href="login.html" class="inline-block bg-gradient-to-r from-cyan-glow to-purple-glow text-dark-bg font-bold px-8 py-3 rounded-lg hover:opacity-90 transition-opacity">Ir para Login</a>
+      </div>
+
+      <!-- Form -->
+      <div id="form-container" class="hidden w-full max-w-2xl bg-card-bg backdrop-blur-lg border border-gray-800 rounded-lg p-8 shadow-lg fade-in">
+        <div class="text-center mb-8">
+          <h1 class="text-3xl font-bold text-white">Anunciar Novo Recurso</h1>
+          <p class="text-gray-400 mt-2">Preencha os detalhes abaixo para adicionar o seu equipamento à plataforma.</p>
+        </div>
+        
         <form id="register-form" class="space-y-6">
           <div>
-            <label for="nome" class="block text-sm font-medium mb-1">Nome do Recurso</label>
-            <input type="text" id="nome" name="nome" required class="w-full px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
+            <label for="nome" class="block text-sm font-medium text-gray-400 mb-2">Nome do Recurso</label>
+            <input id="nome" name="nome" type="text" required class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow transition" placeholder="Ex: Servidor Dell PowerEdge R740">
           </div>
+
           <div>
-            <label for="descricao" class="block text-sm font-medium mb-1">Descrição</label>
-            <textarea id="descricao" name="descricao" rows="4" required class="w-full px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150"></textarea>
+            <label for="descricao" class="block text-sm font-medium text-gray-400 mb-2">Descrição</label>
+            <textarea id="descricao" name="descricao" rows="4" required class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow transition" placeholder="Descreva o estado do equipamento, especificações, etc."></textarea>
           </div>
+
+          <!-- Uploader Supabase -->
           <div>
-            <label class="block text-sm font-medium mb-1">URLs das Imagens (até 4)</label>
-            <input type="url" name="imagem1" placeholder="https://exemplo.com/imagem1.jpg" class="w-full mb-2 px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
-            <input type="url" name="imagem2" placeholder="URL da Imagem 2 (opcional)" class="w-full mb-2 px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
-            <input type="url" name="imagem3" placeholder="URL da Imagem 3 (opcional)" class="w-full mb-2 px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
-            <input type="url" name="imagem4" placeholder="URL da Imagem 4 (opcional)" class="w-full px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-sm font-medium text-gray-400">Imagens (até 4)</label>
+              <span id="upload-hint" class="text-xs text-gray-500">Arraste & solte ou clique para selecionar</span>
+            </div>
+            <div id="dropzone" class="dropzone bg-gray-900 border border-gray-700 rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer">
+              <i class="fa-regular fa-images text-3xl text-cyan-glow mb-3"></i>
+              <p class="text-gray-300">Solte imagens aqui ou <span class="text-cyan-glow underline">clique para enviar</span></p>
+              <input id="file-input" type="file" accept="image/*" multiple class="hidden">
+            </div>
+            <div id="upload-list" class="mt-4 grid grid-cols-2 gap-4"></div>
+            <p id="upload-error" class="hidden mt-2 text-sm text-red-400"></p>
           </div>
-          <div>
-            <label for="categoria" class="block text-sm font-medium mb-1">Categoria</label>
-            <select id="categoria" name="categoria" required class="w-full px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
-              <option value="Móveis">Móveis</option>
-              <option value="Eletrônicos">Eletrônicos</option>
-              <option value="Equipamentos">Equipamentos</option>
-              <option value="Veículos">Veículos</option>
-              <option value="Plásticos">Plásticos</option>
-              <option value="Metais">Metais</option>
-              <option value="Têxteis">Têxteis</option>
-              <option value="Outros">Outros</option>
-            </select>
-          </div>
-          <div>
-            <label for="tipo" class="block text-sm font-medium mb-1">Tipo de Recurso</label>
-            <div class="flex space-x-4">
-              <label class="flex items-center">
-                <input type="radio" name="tipo" value="Venda" checked class="mr-2 focus:ring-accent text-accent">
-                <span>Venda</span>
-              </label>
-              <label class="flex items-center">
-                <input type="radio" name="tipo" value="Aluguel" class="mr-2 focus:ring-accent text-accent">
-                <span>Aluguel</span>
-              </label>
+
+          <!-- Categoria + Tipo de Recurso (pílulas) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Categoria -->
+            <div>
+              <label for="categoria" class="block text-sm font-medium text-gray-400 mb-2">Categoria</label>
+              <div class="relative group">
+                <select id="categoria" name="categoria" required
+                        class="peer w-full h-12 appearance-none pr-12 bg-gray-900/90 border border-gray-700 text-white rounded-xl px-4 ring-1 ring-gray-800 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow hover:border-gray-500 transition shadow-sm">
+                  <option value="Móveis">Móveis</option>
+                  <option value="Eletrônicos">Eletrônicos</option>
+                  <option value="Equipamentos">Equipamentos</option>
+                  <option value="Veículos">Veículos</option>
+                  <option value="Plásticos">Plásticos</option>
+                  <option value="Metais">Metais</option>
+                  <option value="Têxteis">Têxteis</option>
+                  <option value="Outros">Outros</option>
+                </select>
+                <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-cyan-glow"></i>
+              </div>
+            </div>
+
+            <!-- Tipo de Recurso (segmented) -->
+            <div>
+              <span class="block text-sm font-medium text-gray-400 mb-2">Tipo de Recurso</span>
+              <div class="grid grid-cols-2 gap-3">
+                <!-- Venda -->
+                <label class="relative">
+                  <input type="radio" name="tipo" value="Venda" class="peer sr-only" checked>
+                  <div class="flex h-12 items-center justify-center rounded-xl border border-gray-700 bg-gray-900/90 ring-1 ring-gray-800 px-4 text-white transition
+                              peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-glow
+                              peer-checked:border-cyan-glow peer-checked:ring-2 peer-checked:ring-cyan-glow peer-checked:shadow-cyan-neon hover:border-gray-500 cursor-pointer select-none">
+                    Venda
+                  </div>
+                </label>
+                <!-- Aluguel -->
+                <label class="relative">
+                  <input type="radio" name="tipo" value="Aluguel" class="peer sr-only">
+                  <div class="flex h-12 items-center justify-center rounded-xl border border-gray-700 bg-gray-900/90 ring-1 ring-gray-800 px-4 text-white transition
+                              peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-glow
+                              peer-checked:border-cyan-glow peer-checked:ring-2 peer-checked:ring-cyan-glow peer-checked:shadow-cyan-neon hover:border-gray-500 cursor-pointer select-none">
+                    Aluguel
+                  </div>
+                </label>
+              </div>
             </div>
           </div>
-          <div>
-            <label for="valor" class="block text-sm font-medium mb-1">Valor (R$)</label>
-            <input type="number" id="valor" name="valor" required min="0" step="0.01" placeholder="Ex: 25,90" class="w-full px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="valor" class="block text-sm font-medium text-gray-400 mb-2">Valor (R$)</label>
+              <input type="number" id="valor" name="valor" required min="0" step="0.01" placeholder="Ex: 25,90" class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow transition">
+            </div>
+            <div>
+              <label for="quantidade" class="block text-sm font-medium text-gray-400 mb-2">Quantidade</label>
+              <input type="number" id="quantidade" name="quantidade" required min="1" class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow transition">
+            </div>
           </div>
-          <div>
-            <label for="quantidade" class="block text-sm font-medium mb-1">Quantidade</label>
-            <input type="number" id="quantidade" name="quantidade" required min="1" class="w-full px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
+
+          <!-- LOCALIDADE: UF + Município (API IBGE) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- ESTADO -->
+            <div>
+              <label for="estado" class="block text-sm font-medium text-gray-400 mb-2">Estado (UF)</label>
+              <div class="relative group">
+                <select id="estado" name="estado" required
+                        class="peer w-full h-12 appearance-none pr-12 bg-gray-900/90 border border-gray-700 text-white rounded-xl px-4 ring-1 ring-gray-800 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow hover:border-gray-500 transition shadow-sm">
+                  <option value="" selected disabled>Selecione o estado</option>
+                </select>
+                <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-cyan-glow"></i>
+              </div>
+              <p class="text-xs text-gray-500 mt-1">Lista oficial do IBGE, ordenada por nome.</p>
+            </div>
+
+            <!-- CIDADE -->
+            <div class="md:col-span-1">
+              <label for="cidade" class="block text-sm font-medium text-gray-400 mb-2">Cidade</label>
+              <div class="relative group">
+                <select id="cidade" name="cidade" required disabled
+                        class="peer w-full h-12 appearance-none pr-12 bg-gray-900/90 border border-gray-700 text-white rounded-xl px-4 ring-1 ring-gray-800 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow hover:border-gray-500 transition shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
+                  <option value="" selected>Escolha o estado primeiro</option>
+                </select>
+                <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-cyan-glow peer-disabled:text-gray-600"></i>
+              </div>
+            </div>
+
+            <!-- ENDEREÇO -->
+            <div class="md:col-span-1">
+              <label for="endereco" class="block text-sm font-medium text-gray-400 mb-2">Endereço (bairro/rua nº)</label>
+              <input type="text" id="endereco" name="endereco" required placeholder="Ex: Centro - Rua X, 123"
+                     class="w-full bg-gray-900/90 border border-gray-700 text-white rounded-xl px-4 py-3 ring-1 ring-gray-800 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow hover:border-gray-500 transition shadow-sm">
+              <p class="text-xs text-gray-500 mt-1">A UF e a cidade serão salvas em campos separados.</p>
+            </div>
           </div>
-          <div>
-            <label for="telefone" class="block text-sm font-medium mb-1">Telefone para Contato</label>
-            <input type="tel" id="telefone" name="telefone" required placeholder="(XX) XXXXX-XXXX" class="w-full px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
+
+          <!-- Telefone + Referência -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="telefone" class="block text-sm font-medium text-gray-400 mb-2">Telefone para Contato</label>
+              <input type="tel" id="telefone" name="telefone" required placeholder="(11) 98765-4321"
+                     inputmode="numeric" autocomplete="tel" maxlength="15"
+                     class="w-full bg-gray-900/90 border border-gray-700 text-white rounded-xl px-4 py-3 ring-1 ring-gray-800 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow hover:border-gray-500 transition shadow-sm"
+                     aria-describedby="telefone-help">
+              <p id="telefone-help" class="text-xs text-gray-500 mt-1">Formato automático: (DD) 9XXXX-XXXX.</p>
+            </div>
+            <div>
+              <label for="enderecoLivre" class="block text-sm font-medium text-gray-400 mb-2">Referência (opcional)</label>
+              <input type="text" id="enderecoLivre" name="enderecoLivre" placeholder="Complemento, ponto de referência, etc."
+                     class="w-full bg-gray-900/90 border border-gray-700 text-white rounded-xl px-4 py-3 ring-1 ring-gray-800 focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:border-cyan-glow hover:border-gray-500 transition shadow-sm">
+            </div>
           </div>
-          <div>
-            <label for="endereco" class="block text-sm font-medium mb-1">Endereço de Retirada</label>
-            <input type="text" id="endereco" name="endereco" required placeholder="Rua, Número, Bairro, Cidade - Estado" class="w-full px-4 py-2 border border-grayx-300 dark:border-grayx-700 rounded-lg bg-white dark:bg-grayx-900 text-grayx-900 dark:text-grayx-50 focus:ring-accent focus:border-accent transition-all duration-150">
-          </div>
-          <div class="flex justify-end items-center pt-4">
-            <p id="success-message" class="text-accent font-medium mr-4 hidden">Recurso cadastrado com sucesso!</p>
-            <button type="submit" id="submit-button" class="bg-accent text-white px-8 py-3 rounded-lg hover:bg-accent/80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent transition-all duration-200 disabled:bg-grayx-300 dark:disabled:bg-grayx-700">Cadastrar</button>
+
+          <div id="success-message" class="hidden text-green-400 bg-green-900/50 border border-green-800 text-sm p-3 rounded-lg text-center"></div>
+
+          <!-- BOTÃO: último elemento do form -->
+          <div class="pt-4">
+            <button type="submit" id="submit-button" class="w-full bg-gradient-to-r from-cyan-glow to-purple-glow text-dark-bg font-bold py-3 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-wait">
+              Cadastrar Recurso
+            </button>
           </div>
         </form>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <footer class="bg-grayx-200 dark:bg-grayx-900 border-t border-grayx-200 dark:border-grayx-700 text-grayx-600 dark:text-grayx-400 text-center py-4 mt-auto">
-    <p class="text-sm">&copy; 2025 ReMarket Sustentável — Um futuro mais verde 🌱</p>
-  </footer>
+    <footer class="bg-dark-bg/80 backdrop-blur-sm border-t border-gray-800 mt-16">
+      <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+        <p>&copy; 2025 Eco Tech Hub. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </div>
 
-  <script>
-    // Navbar móvel igual dashboard (adicione se for usar o menu colapsável)
-    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const mobileNavbar = document.getElementById('mobile-navbar');
-    mobileMenuToggle?.addEventListener('click', () => {
-      mobileNavbar.classList.toggle('hidden');
-    });
-    window.addEventListener('scroll', () => { mobileNavbar?.classList.add('hidden'); });
-
-    // Toggle tema escuro/claro igual dashboard
-    const themeToggle = document.getElementById("theme-toggle");
-    const root = document.documentElement;
-    const applyTheme = (mode) => {
-      if (mode === 'dark') root.classList.add('dark');
-      else root.classList.remove('dark');
-      localStorage.setItem('theme', mode);
-    };
-    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(savedTheme);
-    themeToggle?.addEventListener('click', () => {
-      const now = root.classList.contains('dark') ? 'light' : 'dark';
-      applyTheme(now);
-    });
-  </script>
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCexikls640kZgxsknXUQpHZiNEPwRf4xg",
-      authDomain: "encurta-c3642.firebaseapp.com",
-      projectId: "encurta-c3642",
-      storageBucket: "encurta-c3642.firebasestorage.app",
-      messagingSenderId: "365232410104",
-      appId: "1:365232410104:web:d67b449427153593ec5a0d",
-    };
+        const firebaseConfig = {
+            apiKey: "AIzaSyCexikls640kZgxsknXUQpHZiNEPwRf4xg",
+            authDomain: "encurta-c3642.firebaseapp.com",
+            projectId: "encurta-c3642",
+            storageBucket: "encurta-c3642.appspot.com",
+            messagingSenderId: "365232410104",
+            appId: "1:365232410104:web:d67b449427153593ec5a0d",
+        };
+
+
+    const SUPABASE_URL = "https://ikjhufiucbzixzykedhr.supabase.co"; // <- troque
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlramh1Zml1Y2J6aXh6eWtlZGhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjc0NTU2OTEsImV4cCI6MjA0MzAzMTY5MX0.Kwxp-jGv8ak_twyGZtCAObBgdtsGXDcEeLdsjCWyq5A";                  // <- troque
+    const SUPABASE_BUCKET = "imagens-comercios";   
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const auth = getAuth();
+    const auth = getAuth(app);
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    // Header
+    document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
+      document.getElementById('mobile-navbar')?.classList.toggle('hidden');
+    });
+    const headerAvatar = document.getElementById('header-avatar');
+
+    let currentUser = null;
+
+    const formContainer = document.getElementById('form-container');
+    const authGate = document.getElementById('auth-gate');
+
+    onAuthStateChanged(auth, user => {
+      if (user) {
+        currentUser = user;
+        authGate.classList.add('hidden');
+        formContainer.classList.remove('hidden');
+
+        if (user.photoURL) {
+          headerAvatar.src = user.photoURL;
+        } else if (user.displayName) {
+          headerAvatar.src = `https://ui-avatars.com/api/?background=00E5FF&color=0D1117&name=${encodeURIComponent(user.displayName)}`;
+        }
+
+        // carrega UFs após liberar o formulário
+        carregarEstadosIBGE();
+      } else {
+        authGate.classList.remove('hidden');
+        formContainer.classList.add('hidden');
+      }
+    });
+
+    // ======= Uploader =======
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const uploadList = document.getElementById('upload-list');
+    const uploadError = document.getElementById('upload-error');
+
+    let uploadedUrls = []; // links públicos do Supabase
+    const MAX_IMGS = 4;
+
+    function addPreviewItem({ name, url, status }) {
+      const item = document.createElement('div');
+      item.className = "bg-gray-900 border border-gray-800 rounded-lg p-2 flex items-center gap-3";
+      item.innerHTML = `
+        <img src="${url || 'https://placehold.co/80x80/0D1117/FFFFFF?text=IMG'}" class="w-16 h-16 object-cover rounded-md border border-gray-700" onerror="this.src='https://placehold.co/80x80/0D1117/FFFFFF?text=IMG'">
+        <div class="flex-1 min-w-0">
+          <p class="text-sm text-white truncate" title="${name}">${name}</p>
+          <p class="text-xs ${status === 'ok' ? 'text-green-400' : status === 'err' ? 'text-red-400' : 'text-gray-400'}">${status === 'ok' ? 'Enviado' : status === 'err' ? 'Falhou' : 'Enviando...'}</p>
+        </div>
+      `;
+      uploadList.appendChild(item);
+      return item;
+    }
+
+    async function uploadFileToSupabase(file) {
+      const uid = currentUser?.uid || "anon";
+      const safe = file.name.replace(/[^a-z0-9\.\-_]/gi, '_').slice(0, 50);
+      const path = `${uid}/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${safe}`;
+
+      const { error } = await supabase.storage.from(SUPABASE_BUCKET).upload(path, file, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: file.type || 'image/jpeg'
+      });
+      if (error) throw error;
+
+      const { data } = supabase.storage.from(SUPABASE_BUCKET).getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    function handleFiles(files) {
+      uploadError.classList.add('hidden');
+      const arr = Array.from(files || []);
+      if (!arr.length) return;
+
+      const slotsLeft = MAX_IMGS - uploadedUrls.length;
+      if (slotsLeft <= 0) {
+        uploadError.textContent = `Você já atingiu o limite de ${MAX_IMGS} imagens.`;
+        uploadError.classList.remove('hidden');
+        return;
+      }
+      const toUpload = arr.slice(0, slotsLeft);
+
+      toUpload.forEach(async (file) => {
+        const item = addPreviewItem({ name: file.name, url: URL.createObjectURL(file), status: 'loading' });
+        try {
+          const publicUrl = await uploadFileToSupabase(file);
+          uploadedUrls.push(publicUrl);
+          item.querySelector('p.text-xs').className = 'text-xs text-green-400';
+          item.querySelector('p.text-xs').textContent = 'Enviado';
+        } catch (err) {
+          console.error('Upload falhou:', err);
+          item.querySelector('p.text-xs').className = 'text-xs text-red-400';
+          item.querySelector('p.text-xs').textContent = 'Falhou';
+          uploadError.textContent = 'Falha ao enviar uma ou mais imagens.';
+          uploadError.classList.remove('hidden');
+        }
+      });
+    }
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+    // ========================
+
+    // ======= UF & Municípios (API Pública IBGE) =======
+    const ufSelect = document.getElementById('estado');
+    const citySelect = document.getElementById('cidade');
+
+    function setSelectLoading(selectEl, msg) {
+      selectEl.disabled = true;
+      selectEl.innerHTML = `<option value="" disabled selected>${msg}</option>`;
+    }
+    function setSelectError(selectEl, msg) {
+      selectEl.disabled = true;
+      selectEl.innerHTML = `<option value="" disabled selected>${msg}</option>`;
+    }
+
+    async function carregarEstadosIBGE() {
+      try {
+        setSelectLoading(ufSelect, 'Carregando estados...');
+        const res = await fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome');
+        if (!res.ok) throw new Error('Falha ao carregar UFs');
+        const estados = await res.json();
+        ufSelect.disabled = false;
+        ufSelect.innerHTML = '<option value="" disabled selected>Selecione o estado</option>';
+        estados.forEach(uf => {
+          const opt = document.createElement('option');
+          opt.value = uf.sigla;
+          opt.dataset.id = uf.id;
+          opt.textContent = `${uf.nome} (${uf.sigla})`;
+          ufSelect.appendChild(opt);
+        });
+      } catch (e) {
+        console.error(e);
+        setSelectError(ufSelect, 'Erro ao carregar UFs');
+      }
+    }
+
+    async function carregarMunicipiosPorUF(ufId) {
+      try {
+        setSelectLoading(citySelect, 'Carregando cidades...');
+        const res = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${ufId}/municipios?orderBy=nome`);
+        if (!res.ok) throw new Error('Falha ao carregar cidades');
+        const municipios = await res.json();
+        citySelect.innerHTML = '<option value="" disabled selected>Selecione a cidade</option>';
+        municipios.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.nome;
+          opt.textContent = m.nome;
+          citySelect.appendChild(opt);
+        });
+        citySelect.disabled = false;
+      } catch (e) {
+        console.error(e);
+        setSelectError(citySelect, 'Erro ao carregar cidades');
+      }
+    }
+
+    ufSelect.addEventListener('change', (ev) => {
+      const selected = ev.target.options[ev.target.selectedIndex];
+      const ufId = selected?.dataset?.id;
+      if (ufId) carregarMunicipiosPorUF(ufId);
+    });
+    
+    // ======= Formatação de Telefone (BR) =======
+    const telInput = document.getElementById('telefone');
+    function somenteNumeros(v) { return v.replace(/\D+/g, ''); }
+    function mascaraTelefoneBR(v) {
+      const nums = somenteNumeros(v).slice(0, 11);
+      const ddd = nums.slice(0,2);
+      const n1 = nums.slice(2,7);
+      const n2 = nums.slice(7,11);
+      if (nums.length <= 2) return `(${ddd}`;
+      if (nums.length <= 7) return `(${ddd}) ${n1}`;
+      return `(${ddd}) ${n1}-${n2}`;
+    }
+    function aplicarMascaraTelefone(ev) {
+      const antes = ev.target.value;
+      ev.target.value = mascaraTelefoneBR(antes);
+    }
+    telInput.addEventListener('input', aplicarMascaraTelefone);
+    telInput.addEventListener('blur', aplicarMascaraTelefone);
+
+    // --- SUBMIT ---
     const registerForm = document.getElementById('register-form');
     const successMessage = document.getElementById('success-message');
     const submitButton = document.getElementById('submit-button');
 
-    onAuthStateChanged(auth, (user) => {
-      if (!user) {
-          alert("Você precisa estar logado para cadastrar um recurso. Redirecionando para o login...");
-          window.location.href = "login.html";
-      }
-    });
-
     registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       submitButton.disabled = true;
-      submitButton.textContent = 'Enviando...';
+      submitButton.textContent = 'A enviar...';
 
-      const user = auth.currentUser;
-      if (!user) {
+      if (!currentUser) {
         alert("Sessão expirada. Faça o login novamente.");
         window.location.href = "login.html";
         return;
       }
 
+      // Coleta dados
       const formData = new FormData(registerForm);
-      const imagens = [
-          formData.get('imagem1'),
-          formData.get('imagem2'),
-          formData.get('imagem3'),
-          formData.get('imagem4')
-      ].filter(url => url && url.trim() !== '');
+
+      // Apenas URLs enviadas para o Supabase
+      let imagens = [...uploadedUrls].slice(0, MAX_IMGS);
+      if (imagens.length === 0) {
+        imagens = ['https://placehold.co/600x400/0D1117/FFFFFF?text=Sem+Imagem'];
+      }
 
       const novoRecurso = {
-          nome: formData.get('nome'),
-          descricao: formData.get('descricao'),
-          categoria: formData.get('categoria'),
-          tipo: formData.get('tipo'), // Aluguel ou Venda
-          valor: parseFloat(formData.get('valor')) || 0,
-          quantidade: parseInt(formData.get('quantidade')) || 1,
-          telefone: formData.get('telefone'),
-          endereco: formData.get('endereco'),
-          imagens: imagens.length > 0 ? imagens : ['https://via.placeholder.com/400x300.png?text=Sem+Imagem'],
-          createdAt: serverTimestamp(),
-          usuarioId: user.uid,
-          userName: user.displayName || "Anônimo",
-          userPhoto: user.photoURL || `https://ui-avatars.com/api/?name=${(user.displayName || "A")[0]}&background=a3e635&color=14532d`
+        nome: formData.get('nome'),
+        descricao: formData.get('descricao'),
+        categoria: formData.get('categoria'),
+        tipo: formData.get('tipo'),
+        valor: parseFloat(formData.get('valor')) || 0,
+        quantidade: parseInt(formData.get('quantidade')) || 1,
+        telefone: formData.get('telefone'),
+        // Localidade
+        estado: formData.get('estado'),
+        cidade: formData.get('cidade'),
+        endereco: formData.get('endereco'),
+        enderecoLivre: formData.get('enderecoLivre') || '',
+        imagens,
+        createdAt: serverTimestamp(),
+        usuarioId: currentUser.uid,
+        userName: currentUser.displayName || "Anónimo",
+        userPhoto: currentUser.photoURL || `https://ui-avatars.com/api/?name=${(currentUser.displayName || "A")[0]}&background=a3e635&color=14532d`
       };
 
+      // Validação mínima adicional (UF/Cidade)
+      if (!novoRecurso.estado || !novoRecurso.cidade) {
+        alert('Selecione o Estado e a Cidade.');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Cadastrar Recurso';
+        return;
+      }
+
       try {
-          await addDoc(collection(db, "produtos"), novoRecurso);
-          successMessage.classList.remove('hidden');
-          registerForm.reset();
-          setTimeout(() => {
-              successMessage.classList.add('hidden');
-              window.location.href = 'index.html';
-          }, 2000);
+        const docRef = await addDoc(collection(db, "produtos"), novoRecurso);
+        successMessage.innerHTML = `Recurso anunciado com sucesso! <a href="produto.html?id=${docRef.id}" class="font-bold text-cyan-glow hover:underline">Ver anúncio</a>`;
+        successMessage.classList.remove('hidden');
+        registerForm.classList.add('hidden');
       } catch (error) {
-          alert("Erro ao cadastrar recurso: " + error.message);
-          console.error("Erro: ", error);
-          submitButton.disabled = false;
-          submitButton.textContent = 'Cadastrar';
+        alert("Erro ao cadastrar recurso: " + error.message);
+        console.error("Erro: ", error);
+        submitButton.disabled = false;
+        submitButton.textContent = 'Cadastrar Recurso';
       }
     });
+  </script>
+
+  <script>
+    // --- Fundo interativo (inalterado) ---
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    let particlesArray = []; const numberOfParticles = 80;
+
+    class Particle {
+      constructor(x, y, directionX, directionY, size, color) {
+        this.x = x; this.y = y; this.directionX = directionX; this.directionY = directionY; this.size = size; this.color = color;
+      }
+      draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false); ctx.fillStyle = this.color; ctx.fill(); }
+      update() {
+        if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+        if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+        this.x += this.directionX; this.y += this.directionY; this.draw();
+      }
+    }
+
+    function init() {
+      particlesArray = [];
+      for (let i = 0; i < numberOfParticles; i++) {
+        let size = (Math.random() * 2) + 1;
+        let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+        let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+        let directionX = (Math.random() * .4) - .2;
+        let directionY = (Math.random() * .4) - .2;
+        let color = 'rgba(0, 229, 255, 0.5)';
+        particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+      }
+    }
+
+    function connect() {
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a; b < particlesArray.length; b++) {
+          let distance = Math.sqrt(((particlesArray[a].x - particlesArray[b].x) ** 2) + ((particlesArray[a].y - particlesArray[b].y) ** 2));
+          if (distance < (canvas.width / 7)) {
+            let opacityValue = 1 - (distance / 150);
+            ctx.strokeStyle = `rgba(0, 229, 255, ${opacityValue})`;
+            ctx.lineWidth = 1; ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      particlesArray.forEach(p => p.update());
+      connect();
+    }
+
+    window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; init(); });
+    init(); animate();
   </script>
 </body>
 </html>
